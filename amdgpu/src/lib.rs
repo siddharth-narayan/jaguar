@@ -24,8 +24,8 @@ pub struct Dim {
     pub z: u32
 }
 
-fn absolute_id() -> usize {
-    workgroup_id_x() as usize * 32 + workitem_id_x() as usize
+fn absolute_id(blockdim: Dim) -> usize {
+    (workgroup_id_x() as usize * blockdim.x as usize) + workitem_id_x() as usize
 }
 
 #[unsafe(no_mangle)]
@@ -40,20 +40,37 @@ pub extern "gpu-kernel" fn brc(
     let parse_table = unsafe { &*parse_table };
     let hash_table = unsafe { &*hash_table };
     let dimensions = unsafe { &*dimensions };
+    
+    println!("Hello world with from wg-id {} wi-id {} absolute {}", workgroup_id_x(), workitem_id_x(), absolute_id(dimensions.1));
 
-    // println!("Hello world with from id {} with dimensions {:#?}", absolute_id(), dimensions);
+    let thread_id = absolute_id(dimensions.1);
+    let total_count = (dimensions.0.x * dimensions.1.x) as usize;
 
-    let slice_size = input.len() / (unsafe { dimensions.0.x * dimensions.1.x } as usize);
-    let start_pos = (input.len() - 1) - (absolute_id() * slice_size);
-    let end_pos = (start_pos + 1) - slice_size;
+    let slice_size = 128;
+    let chunk_size = slice_size * total_count;
+    let mut chunk_start = (input.len() - 1) as isize;
+    while chunk_start > 0 {
+        let thread_start_pos = thread_id * slice_size;
+        process_chunk(input, thread_start_pos, thread_start_pos - slice_size, parse_table, hash_table);
+        chunk_start = chunk_start - chunk_size as isize;
+    }
+}
 
-    let mut pos = start_pos;
+#[inline]
+fn process_chunk(input: &[u8], start_pos: usize, end_pos: usize, parse_table: &ParseTable<BrcTransition>, hash_table: &HashTable) {
+    let mut pos = start_pos + 1; // Increment to offset bounds check within loop
     let mut state = 0;
 
     let mut key: usize = 0;
     let mut name: u64 = 0;
     let mut current_measurement: i32 = 0;
     loop {
+        if pos <= end_pos {
+            break;
+        }
+
+        pos -= 1;
+
         let current_byte = unsafe { *input.get_unchecked(pos) };
         let action = unsafe { parse_table.get(state, current_byte) };
         if action.update_table() {
@@ -69,11 +86,5 @@ pub extern "gpu-kernel" fn brc(
         
         key = key.overflowing_add((current_byte * action.mult_input_by_to_hash()) as usize).0;
         name = name.overflowing_add((name.wrapping_mul(254) + current_byte as u64) * action.mult_input_by_to_hash() as u64).0; // I pray this actually works
-
-        if pos <= end_pos {
-            break;
-        }
-
-        pos -= 1;
     }
 }
