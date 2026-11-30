@@ -72,7 +72,7 @@ fn process_chunk(input: &[u8], start_pos: usize, end_pos: usize, parse_table: &P
         pos -= 1;
 
         let current_byte = unsafe { *input.get_unchecked(pos) };
-        let action = unsafe { parse_table.get(state, current_byte) };
+        let action = parse_table.get(state, current_byte);
         if action.update_table() {
             hash_table.update(key, name, current_measurement as i16);
             key = 0;

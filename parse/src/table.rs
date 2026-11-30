@@ -56,12 +56,12 @@ impl<A: ZeroedDefault + Copy + Debug> ParseTable<A> {
         return ParseTable { table }
     }
 
-    #[inline]
+    #[inline(always)]
     const fn index_const(state: u8, input: u8) -> u16 {
         ((state as u16) << 8) + input as u16
     }
 
-    #[inline]
+    #[inline(always)]
     fn index(state: u8, input: u8) -> u16 {
         let result =  ((state as u16) << 8) + input as u16;
         // println!("index for (state: {}, input: {}) -> {}", state, input, result);
@@ -69,7 +69,7 @@ impl<A: ZeroedDefault + Copy + Debug> ParseTable<A> {
        
     }
 
-    #[inline]
+    #[inline(always)]
     pub fn get(&self, state: u8, input: u8) -> A {
         let entry = Self::index(state, input);
         let result = unsafe { *self.table.get(entry as usize).unwrap_unchecked() };

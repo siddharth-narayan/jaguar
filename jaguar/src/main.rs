@@ -19,7 +19,7 @@ pub fn main() {
     let mut hash_table = HashTable::new_in(System);
     let parse_table = Box::new(ParseTable::new(STATES));
 
-    cpu(&text, &parse_table, &mut hash_table)
+    cpu(&text, &parse_table, &mut hash_table, 16, 128)
 
     // gpu(&text, &parse_table, &mut hash_table, Dim { x: 1, y: 1, z: 1 }, Dim { x: 1, y: 1, z: 1 }, 128).map_err(hip_describe_err).unwrap();
 }
@@ -93,17 +93,16 @@ fn gpu(text: &[u8], parse_table: &ParseTable<BrcTransition>, hash_table: &mut Ha
     return Ok(())
 }
 
-fn cpu(text: &Vec<u8>, parse_table: &ParseTable<BrcTransition>, hash_table: &HashTable) {
+fn cpu(text: &Vec<u8>, parse_table: &ParseTable<BrcTransition>, hash_table: &HashTable, count: usize, slice_size: usize) {
     let time: SystemTime = SystemTime::now();
 
     thread::scope(|s| {
-        let count = 16;
         // let text = &text;
         // let parse_table = &parse_table;
         // let hash_table = &hash_table;
         for t in 0..count {
             s.spawn(move || {
-                brc(text, parse_table, hash_table, t, count);
+                brc(text, parse_table, hash_table, t, count, slice_size);
             });
         }
     });

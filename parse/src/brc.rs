@@ -1,13 +1,12 @@
 
 use core::{alloc::Allocator, sync::atomic::{Atomic, Ordering::{Relaxed, SeqCst}}};
 
-use alloc::{boxed::Box, vec::Vec};
+use alloc::{boxed::Box, format, vec::Vec};
 use alloc::fmt::Debug;
 use crate::table::{FAIL, ParseTable, TransitionTable, UNCALL, ZeroedDefault};
 
 const HASH_BUCKET_COUNT: usize = 2usize.pow(19);
 
-#[derive(Debug)]
 #[repr(C)]
 pub struct HashEntry {
     // taken: Atomic<bool>,
@@ -28,6 +27,21 @@ impl HashEntry {
     }
 }
 
+impl Debug for HashEntry {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        let name = self.name.load(core::sync::atomic::Ordering::Relaxed);
+        let bytes = name.to_le_bytes();
+        // let str =  str::from_utf8(&bytes).unwrap();
+
+        f.debug_struct("HashEntry")
+            .field("name", &format!("{} ({})", name, str::from_utf8(&bytes).unwrap_or("Weird didnt work bruh")))
+            .field("min", &self.min)
+            .field("max", &self.max)
+            .field("total", &self.total)
+            .field("station_count", &self.station_count)
+            .finish()
+    }
+}
 #[repr(C)]
 pub struct HashTable {
     inner: [HashEntry; HASH_BUCKET_COUNT]
@@ -52,9 +66,13 @@ impl HashTable {
 
         while 
             let entry = unsafe { self.inner.get_unchecked(key) } 
-            && let update_status = entry.name.compare_exchange(0, name, SeqCst, SeqCst)
-            && update_status.is_err_and(|already_existing_name| already_existing_name != name) {
-
+            && let current = entry.name.load(SeqCst)
+            && current != name
+            && (
+                current != 0 || 
+                entry.name.compare_exchange(0, name, SeqCst, SeqCst)
+                    .is_err_and(|already_existing_name| already_existing_name != name)
+            ) {
             key += 1;
             key = key % HASH_BUCKET_COUNT;
         }
@@ -84,6 +102,17 @@ impl Debug for HashTable {
 
 #[derive(Copy, Clone)]
 pub struct BrcTransition {
+    next: u8,
+    mult_input_by_to_add_current_measurement: u8,
+    negate_current_measurement: u8,
+    
+    // mult_input_by_to_hash: u8,
+    // update_table: bool
+    combo: u8 // [1 bit / 1 bit]
+    
+    
+    
+
     // next: u3,
 
     // 0 1, 10, or 100
@@ -97,7 +126,7 @@ pub struct BrcTransition {
 
     // 0 or 1
     // update_table: u1
-    value: u8
+    // value: u8
 }
 
 impl Debug for BrcTransition {
@@ -132,51 +161,37 @@ impl BrcTransition {
         debug_assert!(mult_input_by_to_hash < 2);
         debug_assert!(update_table < 2);
 
-        let mut value  = 0;
-        value += next.deposit_bits(0b1110_0000);
-        
-        // We don't care about encode time
-        value += match mult_input_by_to_add_current_measurement {
-            0 => 0u8.deposit_bits(0b0001_1000),
-            1 => 1u8.deposit_bits(0b0001_1000),
-            10 => 2u8.deposit_bits(0b0001_1000),
-            100 => 3u8.deposit_bits(0b0001_1000),
-            _ => panic!("unsupported value for mult_input_by_to_add_current_measurement")
-        };
+        let mut combo = 0;
+        combo += mult_input_by_to_hash.deposit_bits(0b0000_0010);
+        combo += update_table.deposit_bits(0b0000_0001);
 
-        value += negate_current_measurement.deposit_bits(0b0000_0100);
-        value += mult_input_by_to_hash.deposit_bits(0b0000_0010);
-        value += update_table.deposit_bits(0b0000_0001);
-
-        BrcTransition { value }
+        BrcTransition { next, mult_input_by_to_add_current_measurement, negate_current_measurement, combo }
     }
 
     #[inline(always)]
     pub fn next(self) -> u8 {
-        return self.value.extract_bits(0b1110_0000);
+        self.next
     }
 
     
     #[inline(always)]
     pub fn mult_input_by_to_add_current_measurement(self) -> u8 {
-        let encoded = self.value.extract_bits(0b0001_1000);
-        // A sequence of 100, 10, 1, 0 encoded as bytes and bitshifted by the number we set for it
-        (0x640A0100u32 >> (encoded * 8)) as u8
+        self.mult_input_by_to_add_current_measurement
     }
 
     #[inline(always)]
     pub fn negate_current_measurement(self) -> u8 {
-        return self.value.extract_bits(0b0000_0100);
+        return self.negate_current_measurement
     }
 
     #[inline(always)]
     pub fn mult_input_by_to_hash(self) -> u8 {
-        return self.value.extract_bits(0b0000_0010)
+        return self.combo.extract_bits(0b0000_0010)
     }
 
     #[inline(always)]
     pub fn update_table(self) -> bool {
-        return unsafe { core::mem::transmute(self.value.extract_bits(0b0000_0001)) }
+        return unsafe { core::mem::transmute(self.combo.extract_bits(0b0000_0001)) }
     }
 }
 
