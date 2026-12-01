@@ -18,9 +18,11 @@ pub fn main() {
     println!("Finished reading file");
     let parse_table = Box::new(ParseTable::new(STATES));
 
-    cpu(&text, &parse_table, 16, 128)
+    cpu(&text, &parse_table, 16, 128);
 
     // gpu(&text, &parse_table, &mut hash_table, Dim { x: 1, y: 1, z: 1 }, Dim { x: 1, y: 1, z: 1 }, 128).map_err(hip_describe_err).unwrap();
+
+    text.leak();
 }
 
 fn gpu(text: &[u8], parse_table: &ParseTable<BrcTransition>, dim: Dim, block_dim: Dim, mut slice_size: usize) -> Result<(), ErrorCode> {
@@ -114,6 +116,7 @@ fn cpu(text: &Vec<u8>, parse_table: &ParseTable<BrcTransition>, count: usize, sl
 
         while let Ok(new_table) = rx.recv() {
             table.extend(&new_table);
+            Box::leak(new_table);
         }
     });
 

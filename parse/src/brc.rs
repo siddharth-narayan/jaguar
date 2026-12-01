@@ -1,12 +1,13 @@
 
 use core::{alloc::Allocator, sync::atomic::{Atomic, Ordering::{Relaxed, SeqCst}}};
+use core::hint::unlikely;
 
 use alloc::{boxed::Box, format, vec::Vec};
 use alloc::fmt::Debug;
 use crate::table::{FAIL, ParseTable, TransitionTable, UNCALL, ZeroedDefault};
 
 pub const HASH_BUCKET_COUNT_SMALL: usize = 2usize.pow(19);
-pub const HASH_BUCKET_COUNT_LARGE: usize = 2usize.pow(19);
+pub const HASH_BUCKET_COUNT_LARGE: usize = 2usize.pow(14);
 
 #[repr(C)]
 #[derive(Clone, Copy)]
@@ -101,7 +102,7 @@ impl<const T: usize> HashTable<T> {
 
     pub fn extend<const X: usize>(&mut self, other: &HashTable<X>) {
         for entry in &other.inner {
-            if entry.name != 0 {
+            if unlikely(entry.name != 0) {
                 self.insert(*entry);
             }
         }

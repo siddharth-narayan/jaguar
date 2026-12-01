@@ -1,4 +1,5 @@
 #![no_std]
+#![feature(likely_unlikely)]
 #![feature(const_index)]
 #![feature(const_iter)]
 #![feature(const_trait_impl)]
