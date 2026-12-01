@@ -5,36 +5,45 @@ use alloc::{boxed::Box, format, vec::Vec};
 use alloc::fmt::Debug;
 use crate::table::{FAIL, ParseTable, TransitionTable, UNCALL, ZeroedDefault};
 
-const HASH_BUCKET_COUNT: usize = 2usize.pow(19);
+pub const HASH_BUCKET_COUNT_SMALL: usize = 2usize.pow(19);
+pub const HASH_BUCKET_COUNT_LARGE: usize = 2usize.pow(19);
 
 #[repr(C)]
+#[derive(Clone, Copy)]
 pub struct HashEntry {
     // taken: Atomic<bool>,
-    name: Atomic<u64>,
-    min: Atomic<i16>,
-    max: Atomic<i16>,
-    total: Atomic<i32>,
-    station_count: Atomic<u32>
+    name: u64,
+    min: i16,
+    max: i16,
+    total: i64,
+    station_count: u32
 }
 
 impl HashEntry {
     #[inline(always)]
-    pub fn update(&self, measurement: i16) {
-        self.min.fetch_min(measurement, Relaxed);
-        self.max.fetch_max(measurement, Relaxed);
-        self.total.fetch_add(measurement as i32, Relaxed);
-        self.station_count.fetch_add(1, Relaxed);
+    pub fn update(&mut self, measurement: i16) {
+        self.min = self.min.min(measurement);
+        self.max = self.max.max(measurement);
+        self.total += measurement as i64;
+        self.station_count += 1;
+    }
+
+    pub fn merge(&mut self, other: HashEntry) {
+        self.name = other.name;
+        self.min = self.min.min(other.min);
+        self.max = self.min.min(other.max);
+        self.station_count += other.station_count;
+        self.total += other.total;
     }
 }
 
 impl Debug for HashEntry {
     fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        let name = self.name.load(core::sync::atomic::Ordering::Relaxed);
-        let bytes = name.to_le_bytes();
+        let bytes = self.name.to_le_bytes();
         // let str =  str::from_utf8(&bytes).unwrap();
 
         f.debug_struct("HashEntry")
-            .field("name", &format!("{} ({})", name, str::from_utf8(&bytes).unwrap_or("Weird didnt work bruh")))
+            .field("name", &format!("{} ({})", self.name, str::from_utf8(&bytes).unwrap_or("Weird didnt work bruh")))
             .field("min", &self.min)
             .field("max", &self.max)
             .field("total", &self.total)
@@ -43,14 +52,14 @@ impl Debug for HashEntry {
     }
 }
 #[repr(C)]
-pub struct HashTable {
-    inner: [HashEntry; HASH_BUCKET_COUNT]
+pub struct HashTable<const T: usize> {
+    inner: [HashEntry; T]
 }
 
-impl HashTable {
-    pub fn new_in<A: Allocator>(allocator: A) -> Box<HashTable, A> {
+impl<const T: usize> HashTable<T> {
+    pub fn new_in<A: Allocator>(allocator: A) -> Box<HashTable<T>, A> {
         // Safe because zeroed HashTable is valid
-        let mut table = unsafe { Box::<HashTable, A>::new_zeroed_in(allocator).assume_init() };
+        let mut table = unsafe { Box::<HashTable<T>, A>::new_zeroed_in(allocator).assume_init() };
         for entry in &mut table.inner {
             entry.min = 999i16.into();
             entry.max = (-999i16).into();
@@ -60,31 +69,48 @@ impl HashTable {
     }
 
     #[inline(always)]
-    pub fn update(&self, mut key: usize, name: u64, measurement: i16) {
-        // println!("update for key {}", key);
-        key = key % HASH_BUCKET_COUNT;
+    pub fn update(&mut self, name: u64, measurement: i16) {
+        let mut key = name as usize % T;
 
-        while 
-            let entry = unsafe { self.inner.get_unchecked(key) } 
-            && let current = entry.name.load(SeqCst)
-            && current != name
-            && (
-                current != 0 || 
-                entry.name.compare_exchange(0, name, SeqCst, SeqCst)
-                    .is_err_and(|already_existing_name| already_existing_name != name)
-            ) {
+        while let entry = unsafe { self.inner.get_unchecked(key) } 
+            && (entry.name != 0 && entry.name != name) {
             key += 1;
-            key = key % HASH_BUCKET_COUNT;
+            key = key % T;
         }
 
-        let entry = unsafe { self.inner.get_unchecked(key as usize) };
+        let entry = unsafe { self.inner.get_unchecked_mut(key as usize) };
+        entry.name = name;
         entry.update(measurement);
+
+        // println!("yay");
+    }
+
+    pub fn insert(&mut self, new_entry: HashEntry) {
+        let mut key = new_entry.name as usize % T;
+
+        while let entry = unsafe { self.inner.get_unchecked(key) } 
+            && (entry.name != 0 && entry.name != new_entry.name) {
+            key += 1;
+            key = key % T;
+        }
+
+        let entry = unsafe { self.inner.get_unchecked_mut(key as usize) };
+        entry.name = new_entry.name;
+        entry.merge(new_entry);
+    }
+
+    pub fn extend<const X: usize>(&mut self, other: &HashTable<X>) {
+        for entry in &other.inner {
+            if entry.name != 0 {
+                self.insert(*entry);
+            }
+        }
     }
 }
 
-impl Debug for HashTable {
+impl<const T: usize> Debug for HashTable<T> {
     fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        f.debug_list().entries(self.inner.iter().filter(|item| item.name.load(Relaxed) != 0)).finish()
+        f.debug_list().entries(self.inner.iter().filter(|item| item.name != 0)).finish()
     }
 }
 

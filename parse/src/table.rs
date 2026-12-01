@@ -72,7 +72,7 @@ impl<A: ZeroedDefault + Copy + Debug> ParseTable<A> {
     #[inline(always)]
     pub fn get(&self, state: u8, input: u8) -> A {
         let entry = Self::index(state, input);
-        let result = unsafe { *self.table.get(entry as usize).unwrap_unchecked() };
+        let result = unsafe { *self.table.get_unchecked(entry as usize) };
 
         // println!("state: {}, input: {}, action: {:#?}", state, input, result);
         result

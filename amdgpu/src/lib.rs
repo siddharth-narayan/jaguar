@@ -16,6 +16,7 @@ use smallvec::SmallVec;
 use amdgpu_device_libs::print;
 use amdgpu_device_libs::prelude::*;
 use parse::table::{ParseTable, TransitionTable};
+use parse::brc::HASH_BUCKET_COUNT_SMALL;
 
 #[derive(Clone, Copy, Debug)]
 pub struct Dim {
@@ -33,12 +34,12 @@ pub extern "gpu-kernel" fn brc(
     input: *const u8,
     input_size: u64,
     parse_table: *const ParseTable<BrcTransition>,
-    hash_table: *const HashTable,
+    hash_table: *mut HashTable<HASH_BUCKET_COUNT_SMALL>,
     dimensions: *const (Dim, Dim)
 ) {
     let input = unsafe { core::slice::from_raw_parts(input, input_size as usize) };
     let parse_table = unsafe { &*parse_table };
-    let hash_table = unsafe { &*hash_table };
+    let hash_table = unsafe { &mut *hash_table };
     let dimensions = unsafe { &*dimensions };
     
     println!("Hello world with from wg-id {} wi-id {} absolute {}", workgroup_id_x(), workitem_id_x(), absolute_id(dimensions.1));
@@ -56,12 +57,11 @@ pub extern "gpu-kernel" fn brc(
     }
 }
 
-#[inline]
-fn process_chunk(input: &[u8], start_pos: usize, end_pos: usize, parse_table: &ParseTable<BrcTransition>, hash_table: &HashTable) {
+#[inline(always)]
+fn process_chunk(input: &[u8], start_pos: usize, end_pos: usize, parse_table: &ParseTable<BrcTransition>, hash_table: &mut HashTable<HASH_BUCKET_COUNT_SMALL>) {
     let mut pos = start_pos + 1; // Increment to offset bounds check within loop
     let mut state = 0;
 
-    let mut key: usize = 0;
     let mut name: u64 = 0;
     let mut current_measurement: i32 = 0;
     loop {
@@ -74,8 +74,7 @@ fn process_chunk(input: &[u8], start_pos: usize, end_pos: usize, parse_table: &P
         let current_byte = unsafe { *input.get_unchecked(pos) };
         let action = parse_table.get(state, current_byte);
         if action.update_table() {
-            hash_table.update(key, name, current_measurement as i16);
-            key = 0;
+            hash_table.update(name, current_measurement as i16);
             name = 0;
             current_measurement = 0;
         }
@@ -84,7 +83,6 @@ fn process_chunk(input: &[u8], start_pos: usize, end_pos: usize, parse_table: &P
         current_measurement += (current_byte.wrapping_sub(b'0') as i32) * action.mult_input_by_to_add_current_measurement() as i32;
         current_measurement += -2 * current_measurement * (action.negate_current_measurement() as i32);
         
-        key = key.overflowing_add((current_byte * action.mult_input_by_to_hash()) as usize).0;
         name = name.overflowing_add((name.wrapping_mul(254) + current_byte as u64) * action.mult_input_by_to_hash() as u64).0; // I pray this actually works
     }
 }
