@@ -1000,78 +1000,6 @@ const _: () = {
     ["Offset of field: lldiv_t::quot"][::std::mem::offset_of!(lldiv_t, quot) - 0usize];
     ["Offset of field: lldiv_t::rem"][::std::mem::offset_of!(lldiv_t, rem) - 8usize];
 };
-unsafe extern "C" {
-    pub fn __ctype_get_mb_cur_max() -> usize;
-}
-unsafe extern "C" {
-    pub fn atof(__nptr: *const ::libc::c_char) -> f64;
-}
-unsafe extern "C" {
-    pub fn atoi(__nptr: *const ::libc::c_char) -> ::libc::c_int;
-}
-unsafe extern "C" {
-    pub fn atol(__nptr: *const ::libc::c_char) -> ::libc::c_long;
-}
-unsafe extern "C" {
-    pub fn atoll(__nptr: *const ::libc::c_char) -> ::libc::c_longlong;
-}
-unsafe extern "C" {
-    pub fn strtod(__nptr: *const ::libc::c_char, __endptr: *mut *mut ::libc::c_char) -> f64;
-}
-unsafe extern "C" {
-    pub fn strtof(__nptr: *const ::libc::c_char, __endptr: *mut *mut ::libc::c_char) -> f32;
-}
-unsafe extern "C" {
-    pub fn strtold(__nptr: *const ::libc::c_char, __endptr: *mut *mut ::libc::c_char) -> u128;
-}
-unsafe extern "C" {
-    pub fn strtol(
-        __nptr: *const ::libc::c_char,
-        __endptr: *mut *mut ::libc::c_char,
-        __base: ::libc::c_int,
-    ) -> ::libc::c_long;
-}
-unsafe extern "C" {
-    pub fn strtoul(
-        __nptr: *const ::libc::c_char,
-        __endptr: *mut *mut ::libc::c_char,
-        __base: ::libc::c_int,
-    ) -> ::libc::c_ulong;
-}
-unsafe extern "C" {
-    pub fn strtoq(
-        __nptr: *const ::libc::c_char,
-        __endptr: *mut *mut ::libc::c_char,
-        __base: ::libc::c_int,
-    ) -> ::libc::c_longlong;
-}
-unsafe extern "C" {
-    pub fn strtouq(
-        __nptr: *const ::libc::c_char,
-        __endptr: *mut *mut ::libc::c_char,
-        __base: ::libc::c_int,
-    ) -> ::libc::c_ulonglong;
-}
-unsafe extern "C" {
-    pub fn strtoll(
-        __nptr: *const ::libc::c_char,
-        __endptr: *mut *mut ::libc::c_char,
-        __base: ::libc::c_int,
-    ) -> ::libc::c_longlong;
-}
-unsafe extern "C" {
-    pub fn strtoull(
-        __nptr: *const ::libc::c_char,
-        __endptr: *mut *mut ::libc::c_char,
-        __base: ::libc::c_int,
-    ) -> ::libc::c_ulonglong;
-}
-unsafe extern "C" {
-    pub fn l64a(__n: ::libc::c_long) -> *mut ::libc::c_char;
-}
-unsafe extern "C" {
-    pub fn a64l(__s: *const ::libc::c_char) -> ::libc::c_long;
-}
 pub type u_char = __u_char;
 pub type u_short = __u_short;
 pub type u_int = __u_int;
@@ -1156,25 +1084,6 @@ const _: () = {
     ["Offset of field: fd_set::__fds_bits"][::std::mem::offset_of!(fd_set, __fds_bits) - 0usize];
 };
 pub type fd_mask = __fd_mask;
-unsafe extern "C" {
-    pub fn select(
-        __nfds: ::libc::c_int,
-        __readfds: *mut fd_set,
-        __writefds: *mut fd_set,
-        __exceptfds: *mut fd_set,
-        __timeout: *mut timeval,
-    ) -> ::libc::c_int;
-}
-unsafe extern "C" {
-    pub fn pselect(
-        __nfds: ::libc::c_int,
-        __readfds: *mut fd_set,
-        __writefds: *mut fd_set,
-        __exceptfds: *mut fd_set,
-        __timeout: *const timespec,
-        __sigmask: *const __sigset_t,
-    ) -> ::libc::c_int;
-}
 pub type blksize_t = __blksize_t;
 pub type blkcnt_t = __blkcnt_t;
 pub type fsblkcnt_t = __fsblkcnt_t;
@@ -1641,22 +1550,6 @@ impl Default for pthread_barrierattr_t {
         }
     }
 }
-unsafe extern "C" {
-    pub fn random() -> ::libc::c_long;
-}
-unsafe extern "C" {
-    pub fn srandom(__seed: ::libc::c_uint);
-}
-unsafe extern "C" {
-    pub fn initstate(
-        __seed: ::libc::c_uint,
-        __statebuf: *mut ::libc::c_char,
-        __statelen: usize,
-    ) -> *mut ::libc::c_char;
-}
-unsafe extern "C" {
-    pub fn setstate(__statebuf: *mut ::libc::c_char) -> *mut ::libc::c_char;
-}
 #[repr(C)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub struct random_data {
@@ -1693,59 +1586,6 @@ impl Default for random_data {
         }
     }
 }
-unsafe extern "C" {
-    pub fn random_r(__buf: *mut random_data, __result: *mut i32) -> ::libc::c_int;
-}
-unsafe extern "C" {
-    pub fn srandom_r(__seed: ::libc::c_uint, __buf: *mut random_data) -> ::libc::c_int;
-}
-unsafe extern "C" {
-    pub fn initstate_r(
-        __seed: ::libc::c_uint,
-        __statebuf: *mut ::libc::c_char,
-        __statelen: usize,
-        __buf: *mut random_data,
-    ) -> ::libc::c_int;
-}
-unsafe extern "C" {
-    pub fn setstate_r(__statebuf: *mut ::libc::c_char, __buf: *mut random_data) -> ::libc::c_int;
-}
-unsafe extern "C" {
-    pub fn rand() -> ::libc::c_int;
-}
-unsafe extern "C" {
-    pub fn srand(__seed: ::libc::c_uint);
-}
-unsafe extern "C" {
-    pub fn rand_r(__seed: *mut ::libc::c_uint) -> ::libc::c_int;
-}
-unsafe extern "C" {
-    pub fn drand48() -> f64;
-}
-unsafe extern "C" {
-    pub fn erand48(__xsubi: *mut ::libc::c_ushort) -> f64;
-}
-unsafe extern "C" {
-    pub fn lrand48() -> ::libc::c_long;
-}
-unsafe extern "C" {
-    pub fn nrand48(__xsubi: *mut ::libc::c_ushort) -> ::libc::c_long;
-}
-unsafe extern "C" {
-    pub fn mrand48() -> ::libc::c_long;
-}
-unsafe extern "C" {
-    pub fn jrand48(__xsubi: *mut ::libc::c_ushort) -> ::libc::c_long;
-}
-unsafe extern "C" {
-    pub fn srand48(__seedval: ::libc::c_long);
-}
-unsafe extern "C" {
-    pub fn seed48(__seed16v: *mut ::libc::c_ushort) -> *mut ::libc::c_ushort;
-}
-unsafe extern "C" {
-    pub fn lcong48(__param: *mut ::libc::c_ushort);
-}
 #[repr(C)]
 #[derive(Debug, Default, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub struct drand48_data {
@@ -1767,311 +1607,9 @@ const _: () = {
         [::std::mem::offset_of!(drand48_data, __init) - 14usize];
     ["Offset of field: drand48_data::__a"][::std::mem::offset_of!(drand48_data, __a) - 16usize];
 };
-unsafe extern "C" {
-    pub fn drand48_r(__buffer: *mut drand48_data, __result: *mut f64) -> ::libc::c_int;
-}
-unsafe extern "C" {
-    pub fn erand48_r(
-        __xsubi: *mut ::libc::c_ushort,
-        __buffer: *mut drand48_data,
-        __result: *mut f64,
-    ) -> ::libc::c_int;
-}
-unsafe extern "C" {
-    pub fn lrand48_r(__buffer: *mut drand48_data, __result: *mut ::libc::c_long) -> ::libc::c_int;
-}
-unsafe extern "C" {
-    pub fn nrand48_r(
-        __xsubi: *mut ::libc::c_ushort,
-        __buffer: *mut drand48_data,
-        __result: *mut ::libc::c_long,
-    ) -> ::libc::c_int;
-}
-unsafe extern "C" {
-    pub fn mrand48_r(__buffer: *mut drand48_data, __result: *mut ::libc::c_long) -> ::libc::c_int;
-}
-unsafe extern "C" {
-    pub fn jrand48_r(
-        __xsubi: *mut ::libc::c_ushort,
-        __buffer: *mut drand48_data,
-        __result: *mut ::libc::c_long,
-    ) -> ::libc::c_int;
-}
-unsafe extern "C" {
-    pub fn srand48_r(__seedval: ::libc::c_long, __buffer: *mut drand48_data) -> ::libc::c_int;
-}
-unsafe extern "C" {
-    pub fn seed48_r(__seed16v: *mut ::libc::c_ushort, __buffer: *mut drand48_data)
-    -> ::libc::c_int;
-}
-unsafe extern "C" {
-    pub fn lcong48_r(__param: *mut ::libc::c_ushort, __buffer: *mut drand48_data) -> ::libc::c_int;
-}
-unsafe extern "C" {
-    pub fn arc4random() -> __uint32_t;
-}
-unsafe extern "C" {
-    pub fn arc4random_buf(__buf: *mut ::libc::c_void, __size: usize);
-}
-unsafe extern "C" {
-    pub fn arc4random_uniform(__upper_bound: __uint32_t) -> __uint32_t;
-}
-unsafe extern "C" {
-    pub fn malloc(__size: ::libc::c_ulong) -> *mut ::libc::c_void;
-}
-unsafe extern "C" {
-    pub fn calloc(__nmemb: ::libc::c_ulong, __size: ::libc::c_ulong) -> *mut ::libc::c_void;
-}
-unsafe extern "C" {
-    pub fn realloc(__ptr: *mut ::libc::c_void, __size: ::libc::c_ulong) -> *mut ::libc::c_void;
-}
-unsafe extern "C" {
-    pub fn free(__ptr: *mut ::libc::c_void);
-}
-unsafe extern "C" {
-    pub fn reallocarray(
-        __ptr: *mut ::libc::c_void,
-        __nmemb: usize,
-        __size: usize,
-    ) -> *mut ::libc::c_void;
-}
-unsafe extern "C" {
-    pub fn alloca(__size: ::libc::c_ulong) -> *mut ::libc::c_void;
-}
-unsafe extern "C" {
-    pub fn valloc(__size: usize) -> *mut ::libc::c_void;
-}
-unsafe extern "C" {
-    pub fn posix_memalign(
-        __memptr: *mut *mut ::libc::c_void,
-        __alignment: usize,
-        __size: usize,
-    ) -> ::libc::c_int;
-}
-unsafe extern "C" {
-    pub fn aligned_alloc(
-        __alignment: ::libc::c_ulong,
-        __size: ::libc::c_ulong,
-    ) -> *mut ::libc::c_void;
-}
-unsafe extern "C" {
-    pub fn abort() -> !;
-}
-unsafe extern "C" {
-    pub fn atexit(__func: ::std::option::Option<unsafe extern "C" fn()>) -> ::libc::c_int;
-}
-unsafe extern "C" {
-    pub fn at_quick_exit(__func: ::std::option::Option<unsafe extern "C" fn()>) -> ::libc::c_int;
-}
-unsafe extern "C" {
-    pub fn on_exit(
-        __func: ::std::option::Option<
-            unsafe extern "C" fn(__status: ::libc::c_int, __arg: *mut ::libc::c_void),
-        >,
-        __arg: *mut ::libc::c_void,
-    ) -> ::libc::c_int;
-}
-unsafe extern "C" {
-    pub fn exit(__status: ::libc::c_int) -> !;
-}
-unsafe extern "C" {
-    pub fn quick_exit(__status: ::libc::c_int) -> !;
-}
-unsafe extern "C" {
-    pub fn _Exit(__status: ::libc::c_int) -> !;
-}
-unsafe extern "C" {
-    pub fn getenv(__name: *const ::libc::c_char) -> *mut ::libc::c_char;
-}
-unsafe extern "C" {
-    pub fn putenv(__string: *mut ::libc::c_char) -> ::libc::c_int;
-}
-unsafe extern "C" {
-    pub fn setenv(
-        __name: *const ::libc::c_char,
-        __value: *const ::libc::c_char,
-        __replace: ::libc::c_int,
-    ) -> ::libc::c_int;
-}
-unsafe extern "C" {
-    pub fn unsetenv(__name: *const ::libc::c_char) -> ::libc::c_int;
-}
-unsafe extern "C" {
-    pub fn clearenv() -> ::libc::c_int;
-}
-unsafe extern "C" {
-    pub fn mktemp(__template: *mut ::libc::c_char) -> *mut ::libc::c_char;
-}
-unsafe extern "C" {
-    pub fn mkstemp(__template: *mut ::libc::c_char) -> ::libc::c_int;
-}
-unsafe extern "C" {
-    pub fn mkstemps(__template: *mut ::libc::c_char, __suffixlen: ::libc::c_int) -> ::libc::c_int;
-}
-unsafe extern "C" {
-    pub fn mkdtemp(__template: *mut ::libc::c_char) -> *mut ::libc::c_char;
-}
-unsafe extern "C" {
-    pub fn system(__command: *const ::libc::c_char) -> ::libc::c_int;
-}
-unsafe extern "C" {
-    pub fn realpath(
-        __name: *const ::libc::c_char,
-        __resolved: *mut ::libc::c_char,
-    ) -> *mut ::libc::c_char;
-}
 pub type __compar_fn_t = ::std::option::Option<
     unsafe extern "C" fn(arg1: *const ::libc::c_void, arg2: *const ::libc::c_void) -> ::libc::c_int,
 >;
-unsafe extern "C" {
-    pub fn bsearch(
-        __key: *const ::libc::c_void,
-        __base: *const ::libc::c_void,
-        __nmemb: usize,
-        __size: usize,
-        __compar: __compar_fn_t,
-    ) -> *mut ::libc::c_void;
-}
-unsafe extern "C" {
-    pub fn qsort(
-        __base: *mut ::libc::c_void,
-        __nmemb: usize,
-        __size: usize,
-        __compar: __compar_fn_t,
-    );
-}
-unsafe extern "C" {
-    pub fn abs(__x: ::libc::c_int) -> ::libc::c_int;
-}
-unsafe extern "C" {
-    pub fn labs(__x: ::libc::c_long) -> ::libc::c_long;
-}
-unsafe extern "C" {
-    pub fn llabs(__x: ::libc::c_longlong) -> ::libc::c_longlong;
-}
-unsafe extern "C" {
-    pub fn div(__numer: ::libc::c_int, __denom: ::libc::c_int) -> div_t;
-}
-unsafe extern "C" {
-    pub fn ldiv(__numer: ::libc::c_long, __denom: ::libc::c_long) -> ldiv_t;
-}
-unsafe extern "C" {
-    pub fn lldiv(__numer: ::libc::c_longlong, __denom: ::libc::c_longlong) -> lldiv_t;
-}
-unsafe extern "C" {
-    pub fn ecvt(
-        __value: f64,
-        __ndigit: ::libc::c_int,
-        __decpt: *mut ::libc::c_int,
-        __sign: *mut ::libc::c_int,
-    ) -> *mut ::libc::c_char;
-}
-unsafe extern "C" {
-    pub fn fcvt(
-        __value: f64,
-        __ndigit: ::libc::c_int,
-        __decpt: *mut ::libc::c_int,
-        __sign: *mut ::libc::c_int,
-    ) -> *mut ::libc::c_char;
-}
-unsafe extern "C" {
-    pub fn gcvt(
-        __value: f64,
-        __ndigit: ::libc::c_int,
-        __buf: *mut ::libc::c_char,
-    ) -> *mut ::libc::c_char;
-}
-unsafe extern "C" {
-    pub fn qecvt(
-        __value: u128,
-        __ndigit: ::libc::c_int,
-        __decpt: *mut ::libc::c_int,
-        __sign: *mut ::libc::c_int,
-    ) -> *mut ::libc::c_char;
-}
-unsafe extern "C" {
-    pub fn qfcvt(
-        __value: u128,
-        __ndigit: ::libc::c_int,
-        __decpt: *mut ::libc::c_int,
-        __sign: *mut ::libc::c_int,
-    ) -> *mut ::libc::c_char;
-}
-unsafe extern "C" {
-    pub fn qgcvt(
-        __value: u128,
-        __ndigit: ::libc::c_int,
-        __buf: *mut ::libc::c_char,
-    ) -> *mut ::libc::c_char;
-}
-unsafe extern "C" {
-    pub fn ecvt_r(
-        __value: f64,
-        __ndigit: ::libc::c_int,
-        __decpt: *mut ::libc::c_int,
-        __sign: *mut ::libc::c_int,
-        __buf: *mut ::libc::c_char,
-        __len: usize,
-    ) -> ::libc::c_int;
-}
-unsafe extern "C" {
-    pub fn fcvt_r(
-        __value: f64,
-        __ndigit: ::libc::c_int,
-        __decpt: *mut ::libc::c_int,
-        __sign: *mut ::libc::c_int,
-        __buf: *mut ::libc::c_char,
-        __len: usize,
-    ) -> ::libc::c_int;
-}
-unsafe extern "C" {
-    pub fn qecvt_r(
-        __value: u128,
-        __ndigit: ::libc::c_int,
-        __decpt: *mut ::libc::c_int,
-        __sign: *mut ::libc::c_int,
-        __buf: *mut ::libc::c_char,
-        __len: usize,
-    ) -> ::libc::c_int;
-}
-unsafe extern "C" {
-    pub fn qfcvt_r(
-        __value: u128,
-        __ndigit: ::libc::c_int,
-        __decpt: *mut ::libc::c_int,
-        __sign: *mut ::libc::c_int,
-        __buf: *mut ::libc::c_char,
-        __len: usize,
-    ) -> ::libc::c_int;
-}
-unsafe extern "C" {
-    pub fn mblen(__s: *const ::libc::c_char, __n: usize) -> ::libc::c_int;
-}
-unsafe extern "C" {
-    pub fn mbtowc(__pwc: *mut wchar_t, __s: *const ::libc::c_char, __n: usize) -> ::libc::c_int;
-}
-unsafe extern "C" {
-    pub fn wctomb(__s: *mut ::libc::c_char, __wchar: wchar_t) -> ::libc::c_int;
-}
-unsafe extern "C" {
-    pub fn mbstowcs(__pwcs: *mut wchar_t, __s: *const ::libc::c_char, __n: usize) -> usize;
-}
-unsafe extern "C" {
-    pub fn wcstombs(__s: *mut ::libc::c_char, __pwcs: *const wchar_t, __n: usize) -> usize;
-}
-unsafe extern "C" {
-    pub fn rpmatch(__response: *const ::libc::c_char) -> ::libc::c_int;
-}
-unsafe extern "C" {
-    pub fn getsubopt(
-        __optionp: *mut *mut ::libc::c_char,
-        __tokens: *const *mut ::libc::c_char,
-        __valuep: *mut *mut ::libc::c_char,
-    ) -> ::libc::c_int;
-}
-unsafe extern "C" {
-    pub fn getloadavg(__loadavg: *mut f64, __nelem: ::libc::c_int) -> ::libc::c_int;
-}
 #[repr(u32)]
 #[non_exhaustive]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
@@ -5626,15 +5164,6 @@ const _: () = {
     ["Offset of field: double4::z"][::std::mem::offset_of!(double4, z) - 16usize];
     ["Offset of field: double4::w"][::std::mem::offset_of!(double4, w) - 24usize];
 };
-unsafe extern "C" {
-    pub fn hipCreateChannelDesc(
-        x: ::libc::c_int,
-        y: ::libc::c_int,
-        z: ::libc::c_int,
-        w: ::libc::c_int,
-        f: hipChannelFormatKind,
-    ) -> hipChannelFormatDesc;
-}
 #[repr(C)]
 #[derive(Debug)]
 pub struct __hip_texture {
@@ -7161,9 +6690,6 @@ impl Default for hipExternalSemaphoreWaitParams_st {
     }
 }
 pub type hipExternalSemaphoreWaitParams = hipExternalSemaphoreWaitParams_st;
-unsafe extern "C" {
-    pub fn __hipGetPCH(pch: *mut *const ::libc::c_char, size: *mut ::libc::c_uint);
-}
 #[repr(u32)]
 #[non_exhaustive]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
@@ -8342,304 +7868,436 @@ pub enum hipMemRangeFlags {
     hipMemRangeFlagDmaBufMappingTypePcie = 1,
     hipMemRangeFlagsMax = 2147483647,
 }
+pub type hipStreamCallback_t = ::std::option::Option<
+    unsafe extern "C" fn(stream: hipStream_t, status: hipError_t, userData: *mut ::libc::c_void),
+>;
 unsafe extern "C" {
+    pub fn __ctype_get_mb_cur_max() -> usize;
+    pub fn atof(__nptr: *const ::libc::c_char) -> f64;
+    pub fn atoi(__nptr: *const ::libc::c_char) -> ::libc::c_int;
+    pub fn atol(__nptr: *const ::libc::c_char) -> ::libc::c_long;
+    pub fn atoll(__nptr: *const ::libc::c_char) -> ::libc::c_longlong;
+    pub fn strtod(__nptr: *const ::libc::c_char, __endptr: *mut *mut ::libc::c_char) -> f64;
+    pub fn strtof(__nptr: *const ::libc::c_char, __endptr: *mut *mut ::libc::c_char) -> f32;
+    pub fn strtold(__nptr: *const ::libc::c_char, __endptr: *mut *mut ::libc::c_char) -> u128;
+    pub fn strtol(
+        __nptr: *const ::libc::c_char,
+        __endptr: *mut *mut ::libc::c_char,
+        __base: ::libc::c_int,
+    ) -> ::libc::c_long;
+    pub fn strtoul(
+        __nptr: *const ::libc::c_char,
+        __endptr: *mut *mut ::libc::c_char,
+        __base: ::libc::c_int,
+    ) -> ::libc::c_ulong;
+    pub fn strtoq(
+        __nptr: *const ::libc::c_char,
+        __endptr: *mut *mut ::libc::c_char,
+        __base: ::libc::c_int,
+    ) -> ::libc::c_longlong;
+    pub fn strtouq(
+        __nptr: *const ::libc::c_char,
+        __endptr: *mut *mut ::libc::c_char,
+        __base: ::libc::c_int,
+    ) -> ::libc::c_ulonglong;
+    pub fn strtoll(
+        __nptr: *const ::libc::c_char,
+        __endptr: *mut *mut ::libc::c_char,
+        __base: ::libc::c_int,
+    ) -> ::libc::c_longlong;
+    pub fn strtoull(
+        __nptr: *const ::libc::c_char,
+        __endptr: *mut *mut ::libc::c_char,
+        __base: ::libc::c_int,
+    ) -> ::libc::c_ulonglong;
+    pub fn l64a(__n: ::libc::c_long) -> *mut ::libc::c_char;
+    pub fn a64l(__s: *const ::libc::c_char) -> ::libc::c_long;
+    pub fn select(
+        __nfds: ::libc::c_int,
+        __readfds: *mut fd_set,
+        __writefds: *mut fd_set,
+        __exceptfds: *mut fd_set,
+        __timeout: *mut timeval,
+    ) -> ::libc::c_int;
+    pub fn pselect(
+        __nfds: ::libc::c_int,
+        __readfds: *mut fd_set,
+        __writefds: *mut fd_set,
+        __exceptfds: *mut fd_set,
+        __timeout: *const timespec,
+        __sigmask: *const __sigset_t,
+    ) -> ::libc::c_int;
+    pub fn random() -> ::libc::c_long;
+    pub fn srandom(__seed: ::libc::c_uint);
+    pub fn initstate(
+        __seed: ::libc::c_uint,
+        __statebuf: *mut ::libc::c_char,
+        __statelen: usize,
+    ) -> *mut ::libc::c_char;
+    pub fn setstate(__statebuf: *mut ::libc::c_char) -> *mut ::libc::c_char;
+    pub fn random_r(__buf: *mut random_data, __result: *mut i32) -> ::libc::c_int;
+    pub fn srandom_r(__seed: ::libc::c_uint, __buf: *mut random_data) -> ::libc::c_int;
+    pub fn initstate_r(
+        __seed: ::libc::c_uint,
+        __statebuf: *mut ::libc::c_char,
+        __statelen: usize,
+        __buf: *mut random_data,
+    ) -> ::libc::c_int;
+    pub fn setstate_r(__statebuf: *mut ::libc::c_char, __buf: *mut random_data) -> ::libc::c_int;
+    pub fn rand() -> ::libc::c_int;
+    pub fn srand(__seed: ::libc::c_uint);
+    pub fn rand_r(__seed: *mut ::libc::c_uint) -> ::libc::c_int;
+    pub fn drand48() -> f64;
+    pub fn erand48(__xsubi: *mut ::libc::c_ushort) -> f64;
+    pub fn lrand48() -> ::libc::c_long;
+    pub fn nrand48(__xsubi: *mut ::libc::c_ushort) -> ::libc::c_long;
+    pub fn mrand48() -> ::libc::c_long;
+    pub fn jrand48(__xsubi: *mut ::libc::c_ushort) -> ::libc::c_long;
+    pub fn srand48(__seedval: ::libc::c_long);
+    pub fn seed48(__seed16v: *mut ::libc::c_ushort) -> *mut ::libc::c_ushort;
+    pub fn lcong48(__param: *mut ::libc::c_ushort);
+    pub fn drand48_r(__buffer: *mut drand48_data, __result: *mut f64) -> ::libc::c_int;
+    pub fn erand48_r(
+        __xsubi: *mut ::libc::c_ushort,
+        __buffer: *mut drand48_data,
+        __result: *mut f64,
+    ) -> ::libc::c_int;
+    pub fn lrand48_r(__buffer: *mut drand48_data, __result: *mut ::libc::c_long) -> ::libc::c_int;
+    pub fn nrand48_r(
+        __xsubi: *mut ::libc::c_ushort,
+        __buffer: *mut drand48_data,
+        __result: *mut ::libc::c_long,
+    ) -> ::libc::c_int;
+    pub fn mrand48_r(__buffer: *mut drand48_data, __result: *mut ::libc::c_long) -> ::libc::c_int;
+    pub fn jrand48_r(
+        __xsubi: *mut ::libc::c_ushort,
+        __buffer: *mut drand48_data,
+        __result: *mut ::libc::c_long,
+    ) -> ::libc::c_int;
+    pub fn srand48_r(__seedval: ::libc::c_long, __buffer: *mut drand48_data) -> ::libc::c_int;
+    pub fn seed48_r(__seed16v: *mut ::libc::c_ushort, __buffer: *mut drand48_data)
+    -> ::libc::c_int;
+    pub fn lcong48_r(__param: *mut ::libc::c_ushort, __buffer: *mut drand48_data) -> ::libc::c_int;
+    pub fn arc4random() -> __uint32_t;
+    pub fn arc4random_buf(__buf: *mut ::libc::c_void, __size: usize);
+    pub fn arc4random_uniform(__upper_bound: __uint32_t) -> __uint32_t;
+    pub fn malloc(__size: ::libc::c_ulong) -> *mut ::libc::c_void;
+    pub fn calloc(__nmemb: ::libc::c_ulong, __size: ::libc::c_ulong) -> *mut ::libc::c_void;
+    pub fn realloc(__ptr: *mut ::libc::c_void, __size: ::libc::c_ulong) -> *mut ::libc::c_void;
+    pub fn free(__ptr: *mut ::libc::c_void);
+    pub fn reallocarray(
+        __ptr: *mut ::libc::c_void,
+        __nmemb: usize,
+        __size: usize,
+    ) -> *mut ::libc::c_void;
+    pub fn alloca(__size: ::libc::c_ulong) -> *mut ::libc::c_void;
+    pub fn valloc(__size: usize) -> *mut ::libc::c_void;
+    pub fn posix_memalign(
+        __memptr: *mut *mut ::libc::c_void,
+        __alignment: usize,
+        __size: usize,
+    ) -> ::libc::c_int;
+    pub fn aligned_alloc(
+        __alignment: ::libc::c_ulong,
+        __size: ::libc::c_ulong,
+    ) -> *mut ::libc::c_void;
+    pub fn abort() -> !;
+    pub fn atexit(__func: ::std::option::Option<unsafe extern "C" fn()>) -> ::libc::c_int;
+    pub fn at_quick_exit(__func: ::std::option::Option<unsafe extern "C" fn()>) -> ::libc::c_int;
+    pub fn on_exit(
+        __func: ::std::option::Option<
+            unsafe extern "C" fn(__status: ::libc::c_int, __arg: *mut ::libc::c_void),
+        >,
+        __arg: *mut ::libc::c_void,
+    ) -> ::libc::c_int;
+    pub fn exit(__status: ::libc::c_int) -> !;
+    pub fn quick_exit(__status: ::libc::c_int) -> !;
+    pub fn _Exit(__status: ::libc::c_int) -> !;
+    pub fn getenv(__name: *const ::libc::c_char) -> *mut ::libc::c_char;
+    pub fn putenv(__string: *mut ::libc::c_char) -> ::libc::c_int;
+    pub fn setenv(
+        __name: *const ::libc::c_char,
+        __value: *const ::libc::c_char,
+        __replace: ::libc::c_int,
+    ) -> ::libc::c_int;
+    pub fn unsetenv(__name: *const ::libc::c_char) -> ::libc::c_int;
+    pub fn clearenv() -> ::libc::c_int;
+    pub fn mktemp(__template: *mut ::libc::c_char) -> *mut ::libc::c_char;
+    pub fn mkstemp(__template: *mut ::libc::c_char) -> ::libc::c_int;
+    pub fn mkstemps(__template: *mut ::libc::c_char, __suffixlen: ::libc::c_int) -> ::libc::c_int;
+    pub fn mkdtemp(__template: *mut ::libc::c_char) -> *mut ::libc::c_char;
+    pub fn system(__command: *const ::libc::c_char) -> ::libc::c_int;
+    pub fn realpath(
+        __name: *const ::libc::c_char,
+        __resolved: *mut ::libc::c_char,
+    ) -> *mut ::libc::c_char;
+    pub fn bsearch(
+        __key: *const ::libc::c_void,
+        __base: *const ::libc::c_void,
+        __nmemb: usize,
+        __size: usize,
+        __compar: __compar_fn_t,
+    ) -> *mut ::libc::c_void;
+    pub fn qsort(
+        __base: *mut ::libc::c_void,
+        __nmemb: usize,
+        __size: usize,
+        __compar: __compar_fn_t,
+    );
+    pub fn abs(__x: ::libc::c_int) -> ::libc::c_int;
+    pub fn labs(__x: ::libc::c_long) -> ::libc::c_long;
+    pub fn llabs(__x: ::libc::c_longlong) -> ::libc::c_longlong;
+    pub fn div(__numer: ::libc::c_int, __denom: ::libc::c_int) -> div_t;
+    pub fn ldiv(__numer: ::libc::c_long, __denom: ::libc::c_long) -> ldiv_t;
+    pub fn lldiv(__numer: ::libc::c_longlong, __denom: ::libc::c_longlong) -> lldiv_t;
+    pub fn ecvt(
+        __value: f64,
+        __ndigit: ::libc::c_int,
+        __decpt: *mut ::libc::c_int,
+        __sign: *mut ::libc::c_int,
+    ) -> *mut ::libc::c_char;
+    pub fn fcvt(
+        __value: f64,
+        __ndigit: ::libc::c_int,
+        __decpt: *mut ::libc::c_int,
+        __sign: *mut ::libc::c_int,
+    ) -> *mut ::libc::c_char;
+    pub fn gcvt(
+        __value: f64,
+        __ndigit: ::libc::c_int,
+        __buf: *mut ::libc::c_char,
+    ) -> *mut ::libc::c_char;
+    pub fn qecvt(
+        __value: u128,
+        __ndigit: ::libc::c_int,
+        __decpt: *mut ::libc::c_int,
+        __sign: *mut ::libc::c_int,
+    ) -> *mut ::libc::c_char;
+    pub fn qfcvt(
+        __value: u128,
+        __ndigit: ::libc::c_int,
+        __decpt: *mut ::libc::c_int,
+        __sign: *mut ::libc::c_int,
+    ) -> *mut ::libc::c_char;
+    pub fn qgcvt(
+        __value: u128,
+        __ndigit: ::libc::c_int,
+        __buf: *mut ::libc::c_char,
+    ) -> *mut ::libc::c_char;
+    pub fn ecvt_r(
+        __value: f64,
+        __ndigit: ::libc::c_int,
+        __decpt: *mut ::libc::c_int,
+        __sign: *mut ::libc::c_int,
+        __buf: *mut ::libc::c_char,
+        __len: usize,
+    ) -> ::libc::c_int;
+    pub fn fcvt_r(
+        __value: f64,
+        __ndigit: ::libc::c_int,
+        __decpt: *mut ::libc::c_int,
+        __sign: *mut ::libc::c_int,
+        __buf: *mut ::libc::c_char,
+        __len: usize,
+    ) -> ::libc::c_int;
+    pub fn qecvt_r(
+        __value: u128,
+        __ndigit: ::libc::c_int,
+        __decpt: *mut ::libc::c_int,
+        __sign: *mut ::libc::c_int,
+        __buf: *mut ::libc::c_char,
+        __len: usize,
+    ) -> ::libc::c_int;
+    pub fn qfcvt_r(
+        __value: u128,
+        __ndigit: ::libc::c_int,
+        __decpt: *mut ::libc::c_int,
+        __sign: *mut ::libc::c_int,
+        __buf: *mut ::libc::c_char,
+        __len: usize,
+    ) -> ::libc::c_int;
+    pub fn mblen(__s: *const ::libc::c_char, __n: usize) -> ::libc::c_int;
+    pub fn mbtowc(__pwc: *mut wchar_t, __s: *const ::libc::c_char, __n: usize) -> ::libc::c_int;
+    pub fn wctomb(__s: *mut ::libc::c_char, __wchar: wchar_t) -> ::libc::c_int;
+    pub fn mbstowcs(__pwcs: *mut wchar_t, __s: *const ::libc::c_char, __n: usize) -> usize;
+    pub fn wcstombs(__s: *mut ::libc::c_char, __pwcs: *const wchar_t, __n: usize) -> usize;
+    pub fn rpmatch(__response: *const ::libc::c_char) -> ::libc::c_int;
+    pub fn getsubopt(
+        __optionp: *mut *mut ::libc::c_char,
+        __tokens: *const *mut ::libc::c_char,
+        __valuep: *mut *mut ::libc::c_char,
+    ) -> ::libc::c_int;
+    pub fn getloadavg(__loadavg: *mut f64, __nelem: ::libc::c_int) -> ::libc::c_int;
+    pub fn hipCreateChannelDesc(
+        x: ::libc::c_int,
+        y: ::libc::c_int,
+        z: ::libc::c_int,
+        w: ::libc::c_int,
+        f: hipChannelFormatKind,
+    ) -> hipChannelFormatDesc;
+    pub fn __hipGetPCH(pch: *mut *const ::libc::c_char, size: *mut ::libc::c_uint);
     pub fn hipInit(flags: ::libc::c_uint) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipDriverGetVersion(driverVersion: *mut ::libc::c_int) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipRuntimeGetVersion(runtimeVersion: *mut ::libc::c_int) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipDeviceGet(device: *mut hipDevice_t, ordinal: ::libc::c_int) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipDeviceComputeCapability(
         major: *mut ::libc::c_int,
         minor: *mut ::libc::c_int,
         device: hipDevice_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipDeviceGetName(
         name: *mut ::libc::c_char,
         len: ::libc::c_int,
         device: hipDevice_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipDeviceGetUuid(uuid: *mut hipUUID, device: hipDevice_t) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipDeviceGetP2PAttribute(
         value: *mut ::libc::c_int,
         attr: hipDeviceP2PAttr,
         srcDevice: ::libc::c_int,
         dstDevice: ::libc::c_int,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipDeviceGetPCIBusId(
         pciBusId: *mut ::libc::c_char,
         len: ::libc::c_int,
         device: ::libc::c_int,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipDeviceGetByPCIBusId(
         device: *mut ::libc::c_int,
         pciBusId: *const ::libc::c_char,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipDeviceTotalMem(bytes: *mut usize, device: hipDevice_t) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipDeviceSynchronize() -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipDeviceReset() -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipSetDevice(deviceId: ::libc::c_int) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipSetValidDevices(device_arr: *mut ::libc::c_int, len: ::libc::c_int) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGetDevice(deviceId: *mut ::libc::c_int) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGetDeviceCount(count: *mut ::libc::c_int) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipDeviceGetAttribute(
         pi: *mut ::libc::c_int,
         attr: hipDeviceAttribute_t,
         deviceId: ::libc::c_int,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipDeviceGetDefaultMemPool(
         mem_pool: *mut hipMemPool_t,
         device: ::libc::c_int,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipDeviceSetMemPool(device: ::libc::c_int, mem_pool: hipMemPool_t) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipDeviceGetMemPool(mem_pool: *mut hipMemPool_t, device: ::libc::c_int) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGetDevicePropertiesR0600(
         prop: *mut hipDeviceProp_tR0600,
         deviceId: ::libc::c_int,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipDeviceGetTexture1DLinearMaxWidth(
         max_width: *mut usize,
         desc: *const hipChannelFormatDesc,
         device: ::libc::c_int,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipDeviceSetCacheConfig(cacheConfig: hipFuncCache_t) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipDeviceGetCacheConfig(cacheConfig: *mut hipFuncCache_t) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipDeviceGetLimit(pValue: *mut usize, limit: hipLimit_t) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipDeviceSetLimit(limit: hipLimit_t, value: usize) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipDeviceGetSharedMemConfig(pConfig: *mut hipSharedMemConfig) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGetDeviceFlags(flags: *mut ::libc::c_uint) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipDeviceSetSharedMemConfig(config: hipSharedMemConfig) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipSetDeviceFlags(flags: ::libc::c_uint) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipChooseDeviceR0600(
         device: *mut ::libc::c_int,
         prop: *const hipDeviceProp_tR0600,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipExtGetLinkTypeAndHopCount(
         device1: ::libc::c_int,
         device2: ::libc::c_int,
         linktype: *mut u32,
         hopcount: *mut u32,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipIpcGetMemHandle(
         handle: *mut hipIpcMemHandle_t,
         devPtr: *mut ::libc::c_void,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipIpcOpenMemHandle(
         devPtr: *mut *mut ::libc::c_void,
         handle: hipIpcMemHandle_t,
         flags: ::libc::c_uint,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipIpcCloseMemHandle(devPtr: *mut ::libc::c_void) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipIpcGetEventHandle(handle: *mut hipIpcEventHandle_t, event: hipEvent_t) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipIpcOpenEventHandle(event: *mut hipEvent_t, handle: hipIpcEventHandle_t)
     -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipFuncSetAttribute(
         func: *const ::libc::c_void,
         attr: hipFuncAttribute,
         value: ::libc::c_int,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipFuncSetCacheConfig(func: *const ::libc::c_void, config: hipFuncCache_t)
     -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipFuncSetSharedMemConfig(
         func: *const ::libc::c_void,
         config: hipSharedMemConfig,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGetLastError() -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipExtGetLastError() -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipPeekAtLastError() -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGetErrorName(hip_error: hipError_t) -> *const ::libc::c_char;
-}
-unsafe extern "C" {
     pub fn hipGetErrorString(hipError: hipError_t) -> *const ::libc::c_char;
-}
-unsafe extern "C" {
     pub fn hipDrvGetErrorName(
         hipError: hipError_t,
         errorString: *mut *const ::libc::c_char,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipDrvGetErrorString(
         hipError: hipError_t,
         errorString: *mut *const ::libc::c_char,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipStreamCreate(stream: *mut hipStream_t) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipStreamCreateWithFlags(stream: *mut hipStream_t, flags: ::libc::c_uint) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipStreamCreateWithPriority(
         stream: *mut hipStream_t,
         flags: ::libc::c_uint,
         priority: ::libc::c_int,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipDeviceGetStreamPriorityRange(
         leastPriority: *mut ::libc::c_int,
         greatestPriority: *mut ::libc::c_int,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipStreamDestroy(stream: hipStream_t) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipStreamQuery(stream: hipStream_t) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipStreamSynchronize(stream: hipStream_t) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipStreamWaitEvent(
         stream: hipStream_t,
         event: hipEvent_t,
         flags: ::libc::c_uint,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipStreamGetFlags(stream: hipStream_t, flags: *mut ::libc::c_uint) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipStreamGetId(stream: hipStream_t, streamId: *mut ::libc::c_ulonglong) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipStreamGetPriority(stream: hipStream_t, priority: *mut ::libc::c_int) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipStreamGetDevice(stream: hipStream_t, device: *mut hipDevice_t) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipExtStreamCreateWithCUMask(
         stream: *mut hipStream_t,
         cuMaskSize: u32,
         cuMask: *const u32,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipExtStreamGetCUMask(
         stream: hipStream_t,
         cuMaskSize: u32,
         cuMask: *mut u32,
     ) -> hipError_t;
-}
-pub type hipStreamCallback_t = ::std::option::Option<
-    unsafe extern "C" fn(stream: hipStream_t, status: hipError_t, userData: *mut ::libc::c_void),
->;
-unsafe extern "C" {
     pub fn hipStreamAddCallback(
         stream: hipStream_t,
         callback: hipStreamCallback_t,
         userData: *mut ::libc::c_void,
         flags: ::libc::c_uint,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipStreamSetAttribute(
         stream: hipStream_t,
         attr: hipLaunchAttributeID,
         value: *const hipLaunchAttributeValue,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipStreamGetAttribute(
         stream: hipStream_t,
         attr: hipLaunchAttributeID,
         value_out: *mut hipLaunchAttributeValue,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipStreamCopyAttributes(dst: hipStream_t, src: hipStream_t) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipStreamWaitValue32(
         stream: hipStream_t,
         ptr: *mut ::libc::c_void,
@@ -8647,8 +8305,6 @@ unsafe extern "C" {
         flags: ::libc::c_uint,
         mask: u32,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipStreamWaitValue64(
         stream: hipStream_t,
         ptr: *mut ::libc::c_void,
@@ -8656,32 +8312,24 @@ unsafe extern "C" {
         flags: ::libc::c_uint,
         mask: u64,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipStreamWriteValue32(
         stream: hipStream_t,
         ptr: *mut ::libc::c_void,
         value: u32,
         flags: ::libc::c_uint,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipStreamWriteValue64(
         stream: hipStream_t,
         ptr: *mut ::libc::c_void,
         value: u64,
         flags: ::libc::c_uint,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipStreamBatchMemOp(
         stream: hipStream_t,
         count: ::libc::c_uint,
         paramArray: *mut hipStreamBatchMemOpParams,
         flags: ::libc::c_uint,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphAddBatchMemOpNode(
         phGraphNode: *mut hipGraphNode_t,
         hGraph: hipGraph_t,
@@ -8689,169 +8337,107 @@ unsafe extern "C" {
         numDependencies: usize,
         nodeParams: *const hipBatchMemOpNodeParams,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphBatchMemOpNodeGetParams(
         hNode: hipGraphNode_t,
         nodeParams_out: *mut hipBatchMemOpNodeParams,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphBatchMemOpNodeSetParams(
         hNode: hipGraphNode_t,
         nodeParams: *mut hipBatchMemOpNodeParams,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphExecBatchMemOpNodeSetParams(
         hGraphExec: hipGraphExec_t,
         hNode: hipGraphNode_t,
         nodeParams: *const hipBatchMemOpNodeParams,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipEventCreateWithFlags(event: *mut hipEvent_t, flags: ::libc::c_uint) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipEventCreate(event: *mut hipEvent_t) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipEventRecordWithFlags(
         event: hipEvent_t,
         stream: hipStream_t,
         flags: ::libc::c_uint,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipEventRecord(event: hipEvent_t, stream: hipStream_t) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipEventDestroy(event: hipEvent_t) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipEventSynchronize(event: hipEvent_t) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipEventElapsedTime(ms: *mut f32, start: hipEvent_t, stop: hipEvent_t) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipEventQuery(event: hipEvent_t) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipPointerSetAttribute(
         value: *const ::libc::c_void,
         attribute: hipPointer_attribute,
         ptr: hipDeviceptr_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipPointerGetAttributes(
         attributes: *mut hipPointerAttribute_t,
         ptr: *const ::libc::c_void,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipPointerGetAttribute(
         data: *mut ::libc::c_void,
         attribute: hipPointer_attribute,
         ptr: hipDeviceptr_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipDrvPointerGetAttributes(
         numAttributes: ::libc::c_uint,
         attributes: *mut hipPointer_attribute,
         data: *mut *mut ::libc::c_void,
         ptr: hipDeviceptr_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipImportExternalSemaphore(
         extSem_out: *mut hipExternalSemaphore_t,
         semHandleDesc: *const hipExternalSemaphoreHandleDesc,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipSignalExternalSemaphoresAsync(
         extSemArray: *const hipExternalSemaphore_t,
         paramsArray: *const hipExternalSemaphoreSignalParams,
         numExtSems: ::libc::c_uint,
         stream: hipStream_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipWaitExternalSemaphoresAsync(
         extSemArray: *const hipExternalSemaphore_t,
         paramsArray: *const hipExternalSemaphoreWaitParams,
         numExtSems: ::libc::c_uint,
         stream: hipStream_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipDestroyExternalSemaphore(extSem: hipExternalSemaphore_t) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipImportExternalMemory(
         extMem_out: *mut hipExternalMemory_t,
         memHandleDesc: *const hipExternalMemoryHandleDesc,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipExternalMemoryGetMappedBuffer(
         devPtr: *mut *mut ::libc::c_void,
         extMem: hipExternalMemory_t,
         bufferDesc: *const hipExternalMemoryBufferDesc,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipDestroyExternalMemory(extMem: hipExternalMemory_t) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipExternalMemoryGetMappedMipmappedArray(
         mipmap: *mut hipMipmappedArray_t,
         extMem: hipExternalMemory_t,
         mipmapDesc: *const hipExternalMemoryMipmappedArrayDesc,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMalloc(ptr: *mut *mut ::libc::c_void, size: usize) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipExtMallocWithFlags(
         ptr: *mut *mut ::libc::c_void,
         sizeBytes: usize,
         flags: ::libc::c_uint,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMallocHost(ptr: *mut *mut ::libc::c_void, size: usize) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemAllocHost(ptr: *mut *mut ::libc::c_void, size: usize) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipHostMalloc(
         ptr: *mut *mut ::libc::c_void,
         size: usize,
         flags: ::libc::c_uint,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMallocManaged(
         dev_ptr: *mut *mut ::libc::c_void,
         size: usize,
         flags: ::libc::c_uint,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemPrefetchAsync(
         dev_ptr: *const ::libc::c_void,
         count: usize,
         device: ::libc::c_int,
         stream: hipStream_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemPrefetchAsync_v2(
         dev_ptr: *const ::libc::c_void,
         count: usize,
@@ -8859,24 +8445,18 @@ unsafe extern "C" {
         flags: ::libc::c_uint,
         stream: hipStream_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemAdvise(
         dev_ptr: *const ::libc::c_void,
         count: usize,
         advice: hipMemoryAdvise,
         device: ::libc::c_int,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemAdvise_v2(
         dev_ptr: *const ::libc::c_void,
         count: usize,
         advice: hipMemoryAdvise,
         location: hipMemLocation,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemRangeGetAttribute(
         data: *mut ::libc::c_void,
         data_size: usize,
@@ -8884,8 +8464,6 @@ unsafe extern "C" {
         dev_ptr: *const ::libc::c_void,
         count: usize,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemRangeGetAttributes(
         data: *mut *mut ::libc::c_void,
         data_sizes: *mut usize,
@@ -8894,141 +8472,97 @@ unsafe extern "C" {
         dev_ptr: *const ::libc::c_void,
         count: usize,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipStreamAttachMemAsync(
         stream: hipStream_t,
         dev_ptr: *mut ::libc::c_void,
         length: usize,
         flags: ::libc::c_uint,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMallocAsync(
         dev_ptr: *mut *mut ::libc::c_void,
         size: usize,
         stream: hipStream_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipFreeAsync(dev_ptr: *mut ::libc::c_void, stream: hipStream_t) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemPoolTrimTo(mem_pool: hipMemPool_t, min_bytes_to_hold: usize) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemPoolSetAttribute(
         mem_pool: hipMemPool_t,
         attr: hipMemPoolAttr,
         value: *mut ::libc::c_void,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemPoolGetAttribute(
         mem_pool: hipMemPool_t,
         attr: hipMemPoolAttr,
         value: *mut ::libc::c_void,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemPoolSetAccess(
         mem_pool: hipMemPool_t,
         desc_list: *const hipMemAccessDesc,
         count: usize,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemPoolGetAccess(
         flags: *mut hipMemAccessFlags,
         mem_pool: hipMemPool_t,
         location: *mut hipMemLocation,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemPoolCreate(
         mem_pool: *mut hipMemPool_t,
         pool_props: *const hipMemPoolProps,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemPoolDestroy(mem_pool: hipMemPool_t) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMallocFromPoolAsync(
         dev_ptr: *mut *mut ::libc::c_void,
         size: usize,
         mem_pool: hipMemPool_t,
         stream: hipStream_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemPoolExportToShareableHandle(
         shared_handle: *mut ::libc::c_void,
         mem_pool: hipMemPool_t,
         handle_type: hipMemAllocationHandleType,
         flags: ::libc::c_uint,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemPoolImportFromShareableHandle(
         mem_pool: *mut hipMemPool_t,
         shared_handle: *mut ::libc::c_void,
         handle_type: hipMemAllocationHandleType,
         flags: ::libc::c_uint,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemPoolExportPointer(
         export_data: *mut hipMemPoolPtrExportData,
         dev_ptr: *mut ::libc::c_void,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemPoolImportPointer(
         dev_ptr: *mut *mut ::libc::c_void,
         mem_pool: hipMemPool_t,
         export_data: *mut hipMemPoolPtrExportData,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipHostAlloc(
         ptr: *mut *mut ::libc::c_void,
         size: usize,
         flags: ::libc::c_uint,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipHostGetDevicePointer(
         devPtr: *mut *mut ::libc::c_void,
         hstPtr: *mut ::libc::c_void,
         flags: ::libc::c_uint,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipHostGetFlags(
         flagsPtr: *mut ::libc::c_uint,
         hostPtr: *mut ::libc::c_void,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipHostRegister(
         hostPtr: *mut ::libc::c_void,
         sizeBytes: usize,
         flags: ::libc::c_uint,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipHostUnregister(hostPtr: *mut ::libc::c_void) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMallocPitch(
         ptr: *mut *mut ::libc::c_void,
         pitch: *mut usize,
         width: usize,
         height: usize,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemAllocPitch(
         dptr: *mut hipDeviceptr_t,
         pitch: *mut usize,
@@ -9036,25 +8570,15 @@ unsafe extern "C" {
         height: usize,
         elementSizeBytes: ::libc::c_uint,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipFree(ptr: *mut ::libc::c_void) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipFreeHost(ptr: *mut ::libc::c_void) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipHostFree(ptr: *mut ::libc::c_void) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemcpy(
         dst: *mut ::libc::c_void,
         src: *const ::libc::c_void,
         sizeBytes: usize,
         kind: hipMemcpyKind,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemcpyWithStream(
         dst: *mut ::libc::c_void,
         src: *const ::libc::c_void,
@@ -9062,41 +8586,29 @@ unsafe extern "C" {
         kind: hipMemcpyKind,
         stream: hipStream_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemcpyHtoD(
         dst: hipDeviceptr_t,
         src: *const ::libc::c_void,
         sizeBytes: usize,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemcpyDtoH(
         dst: *mut ::libc::c_void,
         src: hipDeviceptr_t,
         sizeBytes: usize,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemcpyDtoD(dst: hipDeviceptr_t, src: hipDeviceptr_t, sizeBytes: usize) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemcpyAtoD(
         dstDevice: hipDeviceptr_t,
         srcArray: hipArray_t,
         srcOffset: usize,
         ByteCount: usize,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemcpyDtoA(
         dstArray: hipArray_t,
         dstOffset: usize,
         srcDevice: hipDeviceptr_t,
         ByteCount: usize,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemcpyAtoA(
         dstArray: hipArray_t,
         dstOffset: usize,
@@ -9104,32 +8616,24 @@ unsafe extern "C" {
         srcOffset: usize,
         ByteCount: usize,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemcpyHtoDAsync(
         dst: hipDeviceptr_t,
         src: *const ::libc::c_void,
         sizeBytes: usize,
         stream: hipStream_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemcpyDtoHAsync(
         dst: *mut ::libc::c_void,
         src: hipDeviceptr_t,
         sizeBytes: usize,
         stream: hipStream_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemcpyDtoDAsync(
         dst: hipDeviceptr_t,
         src: hipDeviceptr_t,
         sizeBytes: usize,
         stream: hipStream_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemcpyAtoHAsync(
         dstHost: *mut ::libc::c_void,
         srcArray: hipArray_t,
@@ -9137,8 +8641,6 @@ unsafe extern "C" {
         ByteCount: usize,
         stream: hipStream_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemcpyHtoAAsync(
         dstArray: hipArray_t,
         dstOffset: usize,
@@ -9146,25 +8648,17 @@ unsafe extern "C" {
         ByteCount: usize,
         stream: hipStream_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipModuleGetGlobal(
         dptr: *mut hipDeviceptr_t,
         bytes: *mut usize,
         hmod: hipModule_t,
         name: *const ::libc::c_char,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGetSymbolAddress(
         devPtr: *mut *mut ::libc::c_void,
         symbol: *const ::libc::c_void,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGetSymbolSize(size: *mut usize, symbol: *const ::libc::c_void) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGetProcAddress(
         symbol: *const ::libc::c_char,
         pfn: *mut *mut ::libc::c_void,
@@ -9172,8 +8666,6 @@ unsafe extern "C" {
         flags: u64,
         symbolStatus: *mut hipDriverProcAddressQueryResult,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemcpyToSymbol(
         symbol: *const ::libc::c_void,
         src: *const ::libc::c_void,
@@ -9181,8 +8673,6 @@ unsafe extern "C" {
         offset: usize,
         kind: hipMemcpyKind,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemcpyToSymbolAsync(
         symbol: *const ::libc::c_void,
         src: *const ::libc::c_void,
@@ -9191,8 +8681,6 @@ unsafe extern "C" {
         kind: hipMemcpyKind,
         stream: hipStream_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemcpyFromSymbol(
         dst: *mut ::libc::c_void,
         symbol: *const ::libc::c_void,
@@ -9200,8 +8688,6 @@ unsafe extern "C" {
         offset: usize,
         kind: hipMemcpyKind,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemcpyFromSymbolAsync(
         dst: *mut ::libc::c_void,
         symbol: *const ::libc::c_void,
@@ -9210,8 +8696,6 @@ unsafe extern "C" {
         kind: hipMemcpyKind,
         stream: hipStream_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemcpyAsync(
         dst: *mut ::libc::c_void,
         src: *const ::libc::c_void,
@@ -9219,56 +8703,38 @@ unsafe extern "C" {
         kind: hipMemcpyKind,
         stream: hipStream_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemset(
         dst: *mut ::libc::c_void,
         value: ::libc::c_int,
         sizeBytes: usize,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemsetD8(dest: hipDeviceptr_t, value: ::libc::c_uchar, count: usize) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemsetD8Async(
         dest: hipDeviceptr_t,
         value: ::libc::c_uchar,
         count: usize,
         stream: hipStream_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemsetD16(dest: hipDeviceptr_t, value: ::libc::c_ushort, count: usize) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemsetD16Async(
         dest: hipDeviceptr_t,
         value: ::libc::c_ushort,
         count: usize,
         stream: hipStream_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemsetD32(dest: hipDeviceptr_t, value: ::libc::c_int, count: usize) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemsetAsync(
         dst: *mut ::libc::c_void,
         value: ::libc::c_int,
         sizeBytes: usize,
         stream: hipStream_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemsetD32Async(
         dst: hipDeviceptr_t,
         value: ::libc::c_int,
         count: usize,
         stream: hipStream_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemset2D(
         dst: *mut ::libc::c_void,
         pitch: usize,
@@ -9276,8 +8742,6 @@ unsafe extern "C" {
         width: usize,
         height: usize,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemset2DAsync(
         dst: *mut ::libc::c_void,
         pitch: usize,
@@ -9286,23 +8750,17 @@ unsafe extern "C" {
         height: usize,
         stream: hipStream_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemset3D(
         pitchedDevPtr: hipPitchedPtr,
         value: ::libc::c_int,
         extent: hipExtent,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemset3DAsync(
         pitchedDevPtr: hipPitchedPtr,
         value: ::libc::c_int,
         extent: hipExtent,
         stream: hipStream_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemsetD2D8(
         dst: hipDeviceptr_t,
         dstPitch: usize,
@@ -9310,8 +8768,6 @@ unsafe extern "C" {
         width: usize,
         height: usize,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemsetD2D8Async(
         dst: hipDeviceptr_t,
         dstPitch: usize,
@@ -9320,8 +8776,6 @@ unsafe extern "C" {
         height: usize,
         stream: hipStream_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemsetD2D16(
         dst: hipDeviceptr_t,
         dstPitch: usize,
@@ -9329,8 +8783,6 @@ unsafe extern "C" {
         width: usize,
         height: usize,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemsetD2D16Async(
         dst: hipDeviceptr_t,
         dstPitch: usize,
@@ -9339,8 +8791,6 @@ unsafe extern "C" {
         height: usize,
         stream: hipStream_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemsetD2D32(
         dst: hipDeviceptr_t,
         dstPitch: usize,
@@ -9348,8 +8798,6 @@ unsafe extern "C" {
         width: usize,
         height: usize,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemsetD2D32Async(
         dst: hipDeviceptr_t,
         dstPitch: usize,
@@ -9358,14 +8806,8 @@ unsafe extern "C" {
         height: usize,
         stream: hipStream_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemGetInfo(free: *mut usize, total: *mut usize) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemPtrGetInfo(ptr: *mut ::libc::c_void, size: *mut usize) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMallocArray(
         array: *mut hipArray_t,
         desc: *const hipChannelFormatDesc,
@@ -9373,57 +8815,37 @@ unsafe extern "C" {
         height: usize,
         flags: ::libc::c_uint,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipArrayCreate(
         pHandle: *mut hipArray_t,
         pAllocateArray: *const HIP_ARRAY_DESCRIPTOR,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipArrayDestroy(array: hipArray_t) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipArray3DCreate(
         array: *mut hipArray_t,
         pAllocateArray: *const HIP_ARRAY3D_DESCRIPTOR,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMalloc3D(pitchedDevPtr: *mut hipPitchedPtr, extent: hipExtent) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipFreeArray(array: hipArray_t) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMalloc3DArray(
         array: *mut hipArray_t,
         desc: *const hipChannelFormatDesc,
         extent: hipExtent,
         flags: ::libc::c_uint,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipArrayGetInfo(
         desc: *mut hipChannelFormatDesc,
         extent: *mut hipExtent,
         flags: *mut ::libc::c_uint,
         array: hipArray_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipArrayGetDescriptor(
         pArrayDescriptor: *mut HIP_ARRAY_DESCRIPTOR,
         array: hipArray_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipArray3DGetDescriptor(
         pArrayDescriptor: *mut HIP_ARRAY3D_DESCRIPTOR,
         array: hipArray_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemcpy2D(
         dst: *mut ::libc::c_void,
         dpitch: usize,
@@ -9433,14 +8855,8 @@ unsafe extern "C" {
         height: usize,
         kind: hipMemcpyKind,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemcpyParam2D(pCopy: *const hip_Memcpy2D) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemcpyParam2DAsync(pCopy: *const hip_Memcpy2D, stream: hipStream_t) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemcpy2DAsync(
         dst: *mut ::libc::c_void,
         dpitch: usize,
@@ -9451,8 +8867,6 @@ unsafe extern "C" {
         kind: hipMemcpyKind,
         stream: hipStream_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemcpy2DToArray(
         dst: hipArray_t,
         wOffset: usize,
@@ -9463,8 +8877,6 @@ unsafe extern "C" {
         height: usize,
         kind: hipMemcpyKind,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemcpy2DToArrayAsync(
         dst: hipArray_t,
         wOffset: usize,
@@ -9476,8 +8888,6 @@ unsafe extern "C" {
         kind: hipMemcpyKind,
         stream: hipStream_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemcpy2DArrayToArray(
         dst: hipArray_t,
         wOffsetDst: usize,
@@ -9489,8 +8899,6 @@ unsafe extern "C" {
         height: usize,
         kind: hipMemcpyKind,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemcpyToArray(
         dst: hipArray_t,
         wOffset: usize,
@@ -9499,8 +8907,6 @@ unsafe extern "C" {
         count: usize,
         kind: hipMemcpyKind,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemcpyFromArray(
         dst: *mut ::libc::c_void,
         srcArray: hipArray_const_t,
@@ -9509,8 +8915,6 @@ unsafe extern "C" {
         count: usize,
         kind: hipMemcpyKind,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemcpy2DFromArray(
         dst: *mut ::libc::c_void,
         dpitch: usize,
@@ -9521,8 +8925,6 @@ unsafe extern "C" {
         height: usize,
         kind: hipMemcpyKind,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemcpy2DFromArrayAsync(
         dst: *mut ::libc::c_void,
         dpitch: usize,
@@ -9534,43 +8936,27 @@ unsafe extern "C" {
         kind: hipMemcpyKind,
         stream: hipStream_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemcpyAtoH(
         dst: *mut ::libc::c_void,
         srcArray: hipArray_t,
         srcOffset: usize,
         count: usize,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemcpyHtoA(
         dstArray: hipArray_t,
         dstOffset: usize,
         srcHost: *const ::libc::c_void,
         count: usize,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemcpy3D(p: *const hipMemcpy3DParms) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemcpy3DAsync(p: *const hipMemcpy3DParms, stream: hipStream_t) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipDrvMemcpy3D(pCopy: *const HIP_MEMCPY3D) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipDrvMemcpy3DAsync(pCopy: *const HIP_MEMCPY3D, stream: hipStream_t) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemGetAddressRange(
         pbase: *mut hipDeviceptr_t,
         psize: *mut usize,
         dptr: hipDeviceptr_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemcpyBatchAsync(
         dsts: *mut *mut ::libc::c_void,
         srcs: *mut *mut ::libc::c_void,
@@ -9582,8 +8968,6 @@ unsafe extern "C" {
         failIdx: *mut usize,
         stream: hipStream_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemcpy3DBatchAsync(
         numOps: usize,
         opList: *mut hipMemcpy3DBatchOp,
@@ -9591,30 +8975,18 @@ unsafe extern "C" {
         flags: ::libc::c_ulonglong,
         stream: hipStream_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemcpy3DPeer(p: *mut hipMemcpy3DPeerParms) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemcpy3DPeerAsync(p: *mut hipMemcpy3DPeerParms, stream: hipStream_t) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipDeviceCanAccessPeer(
         canAccessPeer: *mut ::libc::c_int,
         deviceId: ::libc::c_int,
         peerDeviceId: ::libc::c_int,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipDeviceEnablePeerAccess(
         peerDeviceId: ::libc::c_int,
         flags: ::libc::c_uint,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipDeviceDisablePeerAccess(peerDeviceId: ::libc::c_int) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemcpyPeer(
         dst: *mut ::libc::c_void,
         dstDeviceId: ::libc::c_int,
@@ -9622,8 +8994,6 @@ unsafe extern "C" {
         srcDeviceId: ::libc::c_int,
         sizeBytes: usize,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemcpyPeerAsync(
         dst: *mut ::libc::c_void,
         dstDeviceId: ::libc::c_int,
@@ -9632,101 +9002,47 @@ unsafe extern "C" {
         sizeBytes: usize,
         stream: hipStream_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipCtxCreate(
         ctx: *mut hipCtx_t,
         flags: ::libc::c_uint,
         device: hipDevice_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipCtxDestroy(ctx: hipCtx_t) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipCtxPopCurrent(ctx: *mut hipCtx_t) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipCtxPushCurrent(ctx: hipCtx_t) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipCtxSetCurrent(ctx: hipCtx_t) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipCtxGetCurrent(ctx: *mut hipCtx_t) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipCtxGetDevice(device: *mut hipDevice_t) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipCtxGetApiVersion(ctx: hipCtx_t, apiVersion: *mut ::libc::c_uint) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipCtxGetCacheConfig(cacheConfig: *mut hipFuncCache_t) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipCtxSetCacheConfig(cacheConfig: hipFuncCache_t) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipCtxSetSharedMemConfig(config: hipSharedMemConfig) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipCtxGetSharedMemConfig(pConfig: *mut hipSharedMemConfig) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipCtxSynchronize() -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipCtxGetFlags(flags: *mut ::libc::c_uint) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipCtxEnablePeerAccess(peerCtx: hipCtx_t, flags: ::libc::c_uint) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipCtxDisablePeerAccess(peerCtx: hipCtx_t) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipDevicePrimaryCtxGetState(
         dev: hipDevice_t,
         flags: *mut ::libc::c_uint,
         active: *mut ::libc::c_int,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipDevicePrimaryCtxRelease(dev: hipDevice_t) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipDevicePrimaryCtxRetain(pctx: *mut hipCtx_t, dev: hipDevice_t) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipDevicePrimaryCtxReset(dev: hipDevice_t) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipDevicePrimaryCtxSetFlags(dev: hipDevice_t, flags: ::libc::c_uint) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipModuleLoadFatBinary(
         module: *mut hipModule_t,
         fatbin: *const ::libc::c_void,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipModuleLoad(module: *mut hipModule_t, fname: *const ::libc::c_char) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipModuleUnload(module: hipModule_t) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipModuleGetFunction(
         function: *mut hipFunction_t,
         module: hipModule_t,
         kname: *const ::libc::c_char,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipModuleGetFunctionCount(count: *mut ::libc::c_uint, mod_: hipModule_t) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipLibraryLoadData(
         library: *mut hipLibrary_t,
         code: *const ::libc::c_void,
@@ -9737,8 +9053,6 @@ unsafe extern "C" {
         libraryOptionValues: *mut *mut ::libc::c_void,
         numLibraryOptions: ::libc::c_uint,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipLibraryLoadFromFile(
         library: *mut hipLibrary_t,
         fileName: *const ::libc::c_char,
@@ -9749,74 +9063,48 @@ unsafe extern "C" {
         libraryOptionValues: *mut *mut ::libc::c_void,
         numLibraryOptions: ::libc::c_uint,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipLibraryUnload(library: hipLibrary_t) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipLibraryGetKernel(
         pKernel: *mut hipKernel_t,
         library: hipLibrary_t,
         name: *const ::libc::c_char,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipLibraryGetKernelCount(
         count: *mut ::libc::c_uint,
         library: hipLibrary_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipLibraryEnumerateKernels(
         kernels: *mut hipKernel_t,
         numKernels: ::libc::c_uint,
         library: hipLibrary_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipKernelGetLibrary(library: *mut hipLibrary_t, kernel: hipKernel_t) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipKernelGetName(name: *mut *const ::libc::c_char, kernel: hipKernel_t) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipFuncGetAttributes(
         attr: *mut hipFuncAttributes,
         func: *const ::libc::c_void,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipFuncGetAttribute(
         value: *mut ::libc::c_int,
         attrib: hipFunction_attribute,
         hfunc: hipFunction_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGetFuncBySymbol(
         functionPtr: *mut hipFunction_t,
         symbolPtr: *const ::libc::c_void,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGetDriverEntryPoint(
         symbol: *const ::libc::c_char,
         funcPtr: *mut *mut ::libc::c_void,
         flags: ::libc::c_ulonglong,
         driverStatus: *mut hipDriverEntryPointQueryResult,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipModuleGetTexRef(
         texRef: *mut *mut textureReference,
         hmod: hipModule_t,
         name: *const ::libc::c_char,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipModuleLoadData(module: *mut hipModule_t, image: *const ::libc::c_void) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipModuleLoadDataEx(
         module: *mut hipModule_t,
         image: *const ::libc::c_void,
@@ -9824,8 +9112,6 @@ unsafe extern "C" {
         options: *mut hipJitOption,
         optionValues: *mut *mut ::libc::c_void,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipLinkAddData(
         state: hipLinkState_t,
         type_: hipJitInputType,
@@ -9836,8 +9122,6 @@ unsafe extern "C" {
         options: *mut hipJitOption,
         optionValues: *mut *mut ::libc::c_void,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipLinkAddFile(
         state: hipLinkState_t,
         type_: hipJitInputType,
@@ -9846,26 +9130,18 @@ unsafe extern "C" {
         options: *mut hipJitOption,
         optionValues: *mut *mut ::libc::c_void,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipLinkComplete(
         state: hipLinkState_t,
         hipBinOut: *mut *mut ::libc::c_void,
         sizeOut: *mut usize,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipLinkCreate(
         numOptions: ::libc::c_uint,
         options: *mut hipJitOption,
         optionValues: *mut *mut ::libc::c_void,
         stateOut: *mut hipLinkState_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipLinkDestroy(state: hipLinkState_t) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipModuleLaunchKernel(
         f: hipFunction_t,
         gridDimX: ::libc::c_uint,
@@ -9879,8 +9155,6 @@ unsafe extern "C" {
         kernelParams: *mut *mut ::libc::c_void,
         extra: *mut *mut ::libc::c_void,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipModuleLaunchCooperativeKernel(
         f: hipFunction_t,
         gridDimX: ::libc::c_uint,
@@ -9893,15 +9167,11 @@ unsafe extern "C" {
         stream: hipStream_t,
         kernelParams: *mut *mut ::libc::c_void,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipModuleLaunchCooperativeKernelMultiDevice(
         launchParamsList: *mut hipFunctionLaunchParams,
         numDevices: ::libc::c_uint,
         flags: ::libc::c_uint,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipLaunchCooperativeKernel(
         f: *const ::libc::c_void,
         gridDim: dim3,
@@ -9910,37 +9180,27 @@ unsafe extern "C" {
         sharedMemBytes: ::libc::c_uint,
         stream: hipStream_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipLaunchCooperativeKernelMultiDevice(
         launchParamsList: *mut hipLaunchParams,
         numDevices: ::libc::c_int,
         flags: ::libc::c_uint,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipExtLaunchMultiKernelMultiDevice(
         launchParamsList: *mut hipLaunchParams,
         numDevices: ::libc::c_int,
         flags: ::libc::c_uint,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipLaunchKernelExC(
         config: *const hipLaunchConfig_t,
         fPtr: *const ::libc::c_void,
         args: *mut *mut ::libc::c_void,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipDrvLaunchKernelEx(
         config: *const HIP_LAUNCH_CONFIG,
         f: hipFunction_t,
         params: *mut *mut ::libc::c_void,
         extra: *mut *mut ::libc::c_void,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemGetHandleForAddressRange(
         handle: *mut ::libc::c_void,
         dptr: hipDeviceptr_t,
@@ -9948,8 +9208,6 @@ unsafe extern "C" {
         handleType: hipMemRangeHandleType,
         flags: ::libc::c_ulonglong,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipModuleOccupancyMaxPotentialBlockSize(
         gridSize: *mut ::libc::c_int,
         blockSize: *mut ::libc::c_int,
@@ -9957,8 +9215,6 @@ unsafe extern "C" {
         dynSharedMemPerBlk: usize,
         blockSizeLimit: ::libc::c_int,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipModuleOccupancyMaxPotentialBlockSizeWithFlags(
         gridSize: *mut ::libc::c_int,
         blockSize: *mut ::libc::c_int,
@@ -9967,16 +9223,12 @@ unsafe extern "C" {
         blockSizeLimit: ::libc::c_int,
         flags: ::libc::c_uint,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipModuleOccupancyMaxActiveBlocksPerMultiprocessor(
         numBlocks: *mut ::libc::c_int,
         f: hipFunction_t,
         blockSize: ::libc::c_int,
         dynSharedMemPerBlk: usize,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipModuleOccupancyMaxActiveBlocksPerMultiprocessorWithFlags(
         numBlocks: *mut ::libc::c_int,
         f: hipFunction_t,
@@ -9984,16 +9236,12 @@ unsafe extern "C" {
         dynSharedMemPerBlk: usize,
         flags: ::libc::c_uint,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipOccupancyMaxActiveBlocksPerMultiprocessor(
         numBlocks: *mut ::libc::c_int,
         f: *const ::libc::c_void,
         blockSize: ::libc::c_int,
         dynSharedMemPerBlk: usize,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipOccupancyMaxActiveBlocksPerMultiprocessorWithFlags(
         numBlocks: *mut ::libc::c_int,
         f: *const ::libc::c_void,
@@ -10001,8 +9249,6 @@ unsafe extern "C" {
         dynSharedMemPerBlk: usize,
         flags: ::libc::c_uint,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipOccupancyMaxPotentialBlockSize(
         gridSize: *mut ::libc::c_int,
         blockSize: *mut ::libc::c_int,
@@ -10010,52 +9256,34 @@ unsafe extern "C" {
         dynSharedMemPerBlk: usize,
         blockSizeLimit: ::libc::c_int,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipOccupancyAvailableDynamicSMemPerBlock(
         dynamicSmemSize: *mut usize,
         f: *const ::libc::c_void,
         numBlocks: ::libc::c_int,
         blockSize: ::libc::c_int,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipProfilerStart() -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipProfilerStop() -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipConfigureCall(
         gridDim: dim3,
         blockDim: dim3,
         sharedMem: usize,
         stream: hipStream_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipSetupArgument(arg: *const ::libc::c_void, size: usize, offset: usize) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipLaunchByPtr(func: *const ::libc::c_void) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn __hipPushCallConfiguration(
         gridDim: dim3,
         blockDim: dim3,
         sharedMem: usize,
         stream: hipStream_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn __hipPopCallConfiguration(
         gridDim: *mut dim3,
         blockDim: *mut dim3,
         sharedMem: *mut usize,
         stream: *mut hipStream_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipLaunchKernel(
         function_address: *const ::libc::c_void,
         numBlocks: dim3,
@@ -10064,18 +9292,12 @@ unsafe extern "C" {
         sharedMemBytes: usize,
         stream: hipStream_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipLaunchHostFunc(
         stream: hipStream_t,
         fn_: hipHostFn_t,
         userData: *mut ::libc::c_void,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipDrvMemcpy2DUnaligned(pCopy: *const hip_Memcpy2D) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipExtLaunchKernel(
         function_address: *const ::libc::c_void,
         numBlocks: dim3,
@@ -10087,72 +9309,48 @@ unsafe extern "C" {
         stopEvent: hipEvent_t,
         flags: ::libc::c_int,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipCreateTextureObject(
         pTexObject: *mut hipTextureObject_t,
         pResDesc: *const hipResourceDesc,
         pTexDesc: *const hipTextureDesc,
         pResViewDesc: *const hipResourceViewDesc,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipDestroyTextureObject(textureObject: hipTextureObject_t) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGetChannelDesc(
         desc: *mut hipChannelFormatDesc,
         array: hipArray_const_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGetTextureObjectResourceDesc(
         pResDesc: *mut hipResourceDesc,
         textureObject: hipTextureObject_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGetTextureObjectResourceViewDesc(
         pResViewDesc: *mut hipResourceViewDesc,
         textureObject: hipTextureObject_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGetTextureObjectTextureDesc(
         pTexDesc: *mut hipTextureDesc,
         textureObject: hipTextureObject_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipTexObjectCreate(
         pTexObject: *mut hipTextureObject_t,
         pResDesc: *const HIP_RESOURCE_DESC,
         pTexDesc: *const HIP_TEXTURE_DESC,
         pResViewDesc: *const HIP_RESOURCE_VIEW_DESC,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipTexObjectDestroy(texObject: hipTextureObject_t) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipTexObjectGetResourceDesc(
         pResDesc: *mut HIP_RESOURCE_DESC,
         texObject: hipTextureObject_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipTexObjectGetResourceViewDesc(
         pResViewDesc: *mut HIP_RESOURCE_VIEW_DESC,
         texObject: hipTextureObject_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipTexObjectGetTextureDesc(
         pTexDesc: *mut HIP_TEXTURE_DESC,
         texObject: hipTextureObject_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMallocMipmappedArray(
         mipmappedArray: *mut hipMipmappedArray_t,
         desc: *const hipChannelFormatDesc,
@@ -10160,90 +9358,60 @@ unsafe extern "C" {
         numLevels: ::libc::c_uint,
         flags: ::libc::c_uint,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipFreeMipmappedArray(mipmappedArray: hipMipmappedArray_t) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGetMipmappedArrayLevel(
         levelArray: *mut hipArray_t,
         mipmappedArray: hipMipmappedArray_const_t,
         level: ::libc::c_uint,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMipmappedArrayCreate(
         pHandle: *mut hipMipmappedArray_t,
         pMipmappedArrayDesc: *mut HIP_ARRAY3D_DESCRIPTOR,
         numMipmapLevels: ::libc::c_uint,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMipmappedArrayDestroy(hMipmappedArray: hipMipmappedArray_t) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMipmappedArrayGetLevel(
         pLevelArray: *mut hipArray_t,
         hMipMappedArray: hipMipmappedArray_t,
         level: ::libc::c_uint,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipBindTextureToMipmappedArray(
         tex: *const textureReference,
         mipmappedArray: hipMipmappedArray_const_t,
         desc: *const hipChannelFormatDesc,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGetTextureReference(
         texref: *mut *const textureReference,
         symbol: *const ::libc::c_void,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipTexRefGetBorderColor(
         pBorderColor: *mut f32,
         texRef: *const textureReference,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipTexRefGetArray(
         pArray: *mut hipArray_t,
         texRef: *const textureReference,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipTexRefSetAddressMode(
         texRef: *mut textureReference,
         dim: ::libc::c_int,
         am: hipTextureAddressMode,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipTexRefSetArray(
         tex: *mut textureReference,
         array: hipArray_const_t,
         flags: ::libc::c_uint,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipTexRefSetFilterMode(
         texRef: *mut textureReference,
         fm: hipTextureFilterMode,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipTexRefSetFlags(texRef: *mut textureReference, Flags: ::libc::c_uint) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipTexRefSetFormat(
         texRef: *mut textureReference,
         fmt: hipArray_Format,
         NumPackedComponents: ::libc::c_int,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipBindTexture(
         offset: *mut usize,
         tex: *const textureReference,
@@ -10251,8 +9419,6 @@ unsafe extern "C" {
         desc: *const hipChannelFormatDesc,
         size: usize,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipBindTexture2D(
         offset: *mut usize,
         tex: *const textureReference,
@@ -10262,156 +9428,102 @@ unsafe extern "C" {
         height: usize,
         pitch: usize,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipBindTextureToArray(
         tex: *const textureReference,
         array: hipArray_const_t,
         desc: *const hipChannelFormatDesc,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGetTextureAlignmentOffset(
         offset: *mut usize,
         texref: *const textureReference,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipUnbindTexture(tex: *const textureReference) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipTexRefGetAddress(
         dev_ptr: *mut hipDeviceptr_t,
         texRef: *const textureReference,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipTexRefGetAddressMode(
         pam: *mut hipTextureAddressMode,
         texRef: *const textureReference,
         dim: ::libc::c_int,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipTexRefGetFilterMode(
         pfm: *mut hipTextureFilterMode,
         texRef: *const textureReference,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipTexRefGetFlags(
         pFlags: *mut ::libc::c_uint,
         texRef: *const textureReference,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipTexRefGetFormat(
         pFormat: *mut hipArray_Format,
         pNumChannels: *mut ::libc::c_int,
         texRef: *const textureReference,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipTexRefGetMaxAnisotropy(
         pmaxAnsio: *mut ::libc::c_int,
         texRef: *const textureReference,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipTexRefGetMipmapFilterMode(
         pfm: *mut hipTextureFilterMode,
         texRef: *const textureReference,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipTexRefGetMipmapLevelBias(
         pbias: *mut f32,
         texRef: *const textureReference,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipTexRefGetMipmapLevelClamp(
         pminMipmapLevelClamp: *mut f32,
         pmaxMipmapLevelClamp: *mut f32,
         texRef: *const textureReference,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipTexRefGetMipMappedArray(
         pArray: *mut hipMipmappedArray_t,
         texRef: *const textureReference,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipTexRefSetAddress(
         ByteOffset: *mut usize,
         texRef: *mut textureReference,
         dptr: hipDeviceptr_t,
         bytes: usize,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipTexRefSetAddress2D(
         texRef: *mut textureReference,
         desc: *const HIP_ARRAY_DESCRIPTOR,
         dptr: hipDeviceptr_t,
         Pitch: usize,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipTexRefSetMaxAnisotropy(
         texRef: *mut textureReference,
         maxAniso: ::libc::c_uint,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipTexRefSetBorderColor(
         texRef: *mut textureReference,
         pBorderColor: *mut f32,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipTexRefSetMipmapFilterMode(
         texRef: *mut textureReference,
         fm: hipTextureFilterMode,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipTexRefSetMipmapLevelBias(texRef: *mut textureReference, bias: f32) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipTexRefSetMipmapLevelClamp(
         texRef: *mut textureReference,
         minMipMapLevelClamp: f32,
         maxMipMapLevelClamp: f32,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipTexRefSetMipmappedArray(
         texRef: *mut textureReference,
         mipmappedArray: *mut hipMipmappedArray,
         Flags: ::libc::c_uint,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipApiName(id: u32) -> *const ::libc::c_char;
-}
-unsafe extern "C" {
     pub fn hipKernelNameRef(f: hipFunction_t) -> *const ::libc::c_char;
-}
-unsafe extern "C" {
     pub fn hipKernelNameRefByPtr(
         hostFunction: *const ::libc::c_void,
         stream: hipStream_t,
     ) -> *const ::libc::c_char;
-}
-unsafe extern "C" {
     pub fn hipGetStreamDeviceId(stream: hipStream_t) -> ::libc::c_int;
-}
-unsafe extern "C" {
     pub fn hipStreamBeginCapture(stream: hipStream_t, mode: hipStreamCaptureMode) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipStreamBeginCaptureToGraph(
         stream: hipStream_t,
         graph: hipGraph_t,
@@ -10420,18 +9532,12 @@ unsafe extern "C" {
         numDependencies: usize,
         mode: hipStreamCaptureMode,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipStreamEndCapture(stream: hipStream_t, pGraph: *mut hipGraph_t) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipStreamGetCaptureInfo(
         stream: hipStream_t,
         pCaptureStatus: *mut hipStreamCaptureStatus,
         pId: *mut ::libc::c_ulonglong,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipStreamGetCaptureInfo_v2(
         stream: hipStream_t,
         captureStatus_out: *mut hipStreamCaptureStatus,
@@ -10440,99 +9546,65 @@ unsafe extern "C" {
         dependencies_out: *mut *const hipGraphNode_t,
         numDependencies_out: *mut usize,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipStreamIsCapturing(
         stream: hipStream_t,
         pCaptureStatus: *mut hipStreamCaptureStatus,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipStreamUpdateCaptureDependencies(
         stream: hipStream_t,
         dependencies: *mut hipGraphNode_t,
         numDependencies: usize,
         flags: ::libc::c_uint,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipThreadExchangeStreamCaptureMode(mode: *mut hipStreamCaptureMode) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphCreate(pGraph: *mut hipGraph_t, flags: ::libc::c_uint) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphDestroy(graph: hipGraph_t) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphAddDependencies(
         graph: hipGraph_t,
         from: *const hipGraphNode_t,
         to: *const hipGraphNode_t,
         numDependencies: usize,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphRemoveDependencies(
         graph: hipGraph_t,
         from: *const hipGraphNode_t,
         to: *const hipGraphNode_t,
         numDependencies: usize,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphGetEdges(
         graph: hipGraph_t,
         from: *mut hipGraphNode_t,
         to: *mut hipGraphNode_t,
         numEdges: *mut usize,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphGetNodes(
         graph: hipGraph_t,
         nodes: *mut hipGraphNode_t,
         numNodes: *mut usize,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphGetRootNodes(
         graph: hipGraph_t,
         pRootNodes: *mut hipGraphNode_t,
         pNumRootNodes: *mut usize,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphNodeGetDependencies(
         node: hipGraphNode_t,
         pDependencies: *mut hipGraphNode_t,
         pNumDependencies: *mut usize,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphNodeGetDependentNodes(
         node: hipGraphNode_t,
         pDependentNodes: *mut hipGraphNode_t,
         pNumDependentNodes: *mut usize,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphNodeGetType(node: hipGraphNode_t, pType: *mut hipGraphNodeType) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphDestroyNode(node: hipGraphNode_t) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphClone(pGraphClone: *mut hipGraph_t, originalGraph: hipGraph_t) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphNodeFindInClone(
         pNode: *mut hipGraphNode_t,
         originalNode: hipGraphNode_t,
         clonedGraph: hipGraph_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphInstantiate(
         pGraphExec: *mut hipGraphExec_t,
         graph: hipGraph_t,
@@ -10540,28 +9612,18 @@ unsafe extern "C" {
         pLogBuffer: *mut ::libc::c_char,
         bufferSize: usize,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphInstantiateWithFlags(
         pGraphExec: *mut hipGraphExec_t,
         graph: hipGraph_t,
         flags: ::libc::c_ulonglong,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphInstantiateWithParams(
         pGraphExec: *mut hipGraphExec_t,
         graph: hipGraph_t,
         instantiateParams: *mut hipGraphInstantiateParams,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphLaunch(graphExec: hipGraphExec_t, stream: hipStream_t) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphUpload(graphExec: hipGraphExec_t, stream: hipStream_t) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphAddNode(
         pGraphNode: *mut hipGraphNode_t,
         graph: hipGraph_t,
@@ -10569,38 +9631,26 @@ unsafe extern "C" {
         numDependencies: usize,
         nodeParams: *mut hipGraphNodeParams,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphExecGetFlags(
         graphExec: hipGraphExec_t,
         flags: *mut ::libc::c_ulonglong,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphNodeSetParams(
         node: hipGraphNode_t,
         nodeParams: *mut hipGraphNodeParams,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphExecNodeSetParams(
         graphExec: hipGraphExec_t,
         node: hipGraphNode_t,
         nodeParams: *mut hipGraphNodeParams,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphExecDestroy(graphExec: hipGraphExec_t) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphExecUpdate(
         hGraphExec: hipGraphExec_t,
         hGraph: hipGraph_t,
         hErrorNode_out: *mut hipGraphNode_t,
         updateResult_out: *mut hipGraphExecUpdateResult,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphAddKernelNode(
         pGraphNode: *mut hipGraphNode_t,
         graph: hipGraph_t,
@@ -10608,27 +9658,19 @@ unsafe extern "C" {
         numDependencies: usize,
         pNodeParams: *const hipKernelNodeParams,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphKernelNodeGetParams(
         node: hipGraphNode_t,
         pNodeParams: *mut hipKernelNodeParams,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphKernelNodeSetParams(
         node: hipGraphNode_t,
         pNodeParams: *const hipKernelNodeParams,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphExecKernelNodeSetParams(
         hGraphExec: hipGraphExec_t,
         node: hipGraphNode_t,
         pNodeParams: *const hipKernelNodeParams,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipDrvGraphAddMemcpyNode(
         phGraphNode: *mut hipGraphNode_t,
         hGraph: hipGraph_t,
@@ -10637,8 +9679,6 @@ unsafe extern "C" {
         copyParams: *const HIP_MEMCPY3D,
         ctx: hipCtx_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphAddMemcpyNode(
         pGraphNode: *mut hipGraphNode_t,
         graph: hipGraph_t,
@@ -10646,41 +9686,29 @@ unsafe extern "C" {
         numDependencies: usize,
         pCopyParams: *const hipMemcpy3DParms,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphMemcpyNodeGetParams(
         node: hipGraphNode_t,
         pNodeParams: *mut hipMemcpy3DParms,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphMemcpyNodeSetParams(
         node: hipGraphNode_t,
         pNodeParams: *const hipMemcpy3DParms,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphKernelNodeSetAttribute(
         hNode: hipGraphNode_t,
         attr: hipLaunchAttributeID,
         value: *const hipLaunchAttributeValue,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphKernelNodeGetAttribute(
         hNode: hipGraphNode_t,
         attr: hipLaunchAttributeID,
         value: *mut hipLaunchAttributeValue,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphExecMemcpyNodeSetParams(
         hGraphExec: hipGraphExec_t,
         node: hipGraphNode_t,
         pNodeParams: *mut hipMemcpy3DParms,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphAddMemcpyNode1D(
         pGraphNode: *mut hipGraphNode_t,
         graph: hipGraph_t,
@@ -10691,8 +9719,6 @@ unsafe extern "C" {
         count: usize,
         kind: hipMemcpyKind,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphMemcpyNodeSetParams1D(
         node: hipGraphNode_t,
         dst: *mut ::libc::c_void,
@@ -10700,8 +9726,6 @@ unsafe extern "C" {
         count: usize,
         kind: hipMemcpyKind,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphExecMemcpyNodeSetParams1D(
         hGraphExec: hipGraphExec_t,
         node: hipGraphNode_t,
@@ -10710,8 +9734,6 @@ unsafe extern "C" {
         count: usize,
         kind: hipMemcpyKind,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphAddMemcpyNodeFromSymbol(
         pGraphNode: *mut hipGraphNode_t,
         graph: hipGraph_t,
@@ -10723,8 +9745,6 @@ unsafe extern "C" {
         offset: usize,
         kind: hipMemcpyKind,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphMemcpyNodeSetParamsFromSymbol(
         node: hipGraphNode_t,
         dst: *mut ::libc::c_void,
@@ -10733,8 +9753,6 @@ unsafe extern "C" {
         offset: usize,
         kind: hipMemcpyKind,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphExecMemcpyNodeSetParamsFromSymbol(
         hGraphExec: hipGraphExec_t,
         node: hipGraphNode_t,
@@ -10744,8 +9762,6 @@ unsafe extern "C" {
         offset: usize,
         kind: hipMemcpyKind,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphAddMemcpyNodeToSymbol(
         pGraphNode: *mut hipGraphNode_t,
         graph: hipGraph_t,
@@ -10757,8 +9773,6 @@ unsafe extern "C" {
         offset: usize,
         kind: hipMemcpyKind,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphMemcpyNodeSetParamsToSymbol(
         node: hipGraphNode_t,
         symbol: *const ::libc::c_void,
@@ -10767,8 +9781,6 @@ unsafe extern "C" {
         offset: usize,
         kind: hipMemcpyKind,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphExecMemcpyNodeSetParamsToSymbol(
         hGraphExec: hipGraphExec_t,
         node: hipGraphNode_t,
@@ -10778,8 +9790,6 @@ unsafe extern "C" {
         offset: usize,
         kind: hipMemcpyKind,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphAddMemsetNode(
         pGraphNode: *mut hipGraphNode_t,
         graph: hipGraph_t,
@@ -10787,27 +9797,19 @@ unsafe extern "C" {
         numDependencies: usize,
         pMemsetParams: *const hipMemsetParams,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphMemsetNodeGetParams(
         node: hipGraphNode_t,
         pNodeParams: *mut hipMemsetParams,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphMemsetNodeSetParams(
         node: hipGraphNode_t,
         pNodeParams: *const hipMemsetParams,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphExecMemsetNodeSetParams(
         hGraphExec: hipGraphExec_t,
         node: hipGraphNode_t,
         pNodeParams: *const hipMemsetParams,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphAddHostNode(
         pGraphNode: *mut hipGraphNode_t,
         graph: hipGraph_t,
@@ -10815,27 +9817,19 @@ unsafe extern "C" {
         numDependencies: usize,
         pNodeParams: *const hipHostNodeParams,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphHostNodeGetParams(
         node: hipGraphNode_t,
         pNodeParams: *mut hipHostNodeParams,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphHostNodeSetParams(
         node: hipGraphNode_t,
         pNodeParams: *const hipHostNodeParams,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphExecHostNodeSetParams(
         hGraphExec: hipGraphExec_t,
         node: hipGraphNode_t,
         pNodeParams: *const hipHostNodeParams,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphAddChildGraphNode(
         pGraphNode: *mut hipGraphNode_t,
         graph: hipGraph_t,
@@ -10843,29 +9837,21 @@ unsafe extern "C" {
         numDependencies: usize,
         childGraph: hipGraph_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphChildGraphNodeGetGraph(
         node: hipGraphNode_t,
         pGraph: *mut hipGraph_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphExecChildGraphNodeSetParams(
         hGraphExec: hipGraphExec_t,
         node: hipGraphNode_t,
         childGraph: hipGraph_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphAddEmptyNode(
         pGraphNode: *mut hipGraphNode_t,
         graph: hipGraph_t,
         pDependencies: *const hipGraphNode_t,
         numDependencies: usize,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphAddEventRecordNode(
         pGraphNode: *mut hipGraphNode_t,
         graph: hipGraph_t,
@@ -10873,24 +9859,16 @@ unsafe extern "C" {
         numDependencies: usize,
         event: hipEvent_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphEventRecordNodeGetEvent(
         node: hipGraphNode_t,
         event_out: *mut hipEvent_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphEventRecordNodeSetEvent(node: hipGraphNode_t, event: hipEvent_t) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphExecEventRecordNodeSetEvent(
         hGraphExec: hipGraphExec_t,
         hNode: hipGraphNode_t,
         event: hipEvent_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphAddEventWaitNode(
         pGraphNode: *mut hipGraphNode_t,
         graph: hipGraph_t,
@@ -10898,24 +9876,16 @@ unsafe extern "C" {
         numDependencies: usize,
         event: hipEvent_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphEventWaitNodeGetEvent(
         node: hipGraphNode_t,
         event_out: *mut hipEvent_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphEventWaitNodeSetEvent(node: hipGraphNode_t, event: hipEvent_t) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphExecEventWaitNodeSetEvent(
         hGraphExec: hipGraphExec_t,
         hNode: hipGraphNode_t,
         event: hipEvent_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphAddMemAllocNode(
         pGraphNode: *mut hipGraphNode_t,
         graph: hipGraph_t,
@@ -10923,14 +9893,10 @@ unsafe extern "C" {
         numDependencies: usize,
         pNodeParams: *mut hipMemAllocNodeParams,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphMemAllocNodeGetParams(
         node: hipGraphNode_t,
         pNodeParams: *mut hipMemAllocNodeParams,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphAddMemFreeNode(
         pGraphNode: *mut hipGraphNode_t,
         graph: hipGraph_t,
@@ -10938,31 +9904,21 @@ unsafe extern "C" {
         numDependencies: usize,
         dev_ptr: *mut ::libc::c_void,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphMemFreeNodeGetParams(
         node: hipGraphNode_t,
         dev_ptr: *mut ::libc::c_void,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipDeviceGetGraphMemAttribute(
         device: ::libc::c_int,
         attr: hipGraphMemAttributeType,
         value: *mut ::libc::c_void,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipDeviceSetGraphMemAttribute(
         device: ::libc::c_int,
         attr: hipGraphMemAttributeType,
         value: *mut ::libc::c_void,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipDeviceGraphMemTrim(device: ::libc::c_int) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipUserObjectCreate(
         object_out: *mut hipUserObject_t,
         ptr: *mut ::libc::c_void,
@@ -10970,56 +9926,38 @@ unsafe extern "C" {
         initialRefcount: ::libc::c_uint,
         flags: ::libc::c_uint,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipUserObjectRelease(object: hipUserObject_t, count: ::libc::c_uint) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipUserObjectRetain(object: hipUserObject_t, count: ::libc::c_uint) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphRetainUserObject(
         graph: hipGraph_t,
         object: hipUserObject_t,
         count: ::libc::c_uint,
         flags: ::libc::c_uint,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphReleaseUserObject(
         graph: hipGraph_t,
         object: hipUserObject_t,
         count: ::libc::c_uint,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphDebugDotPrint(
         graph: hipGraph_t,
         path: *const ::libc::c_char,
         flags: ::libc::c_uint,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphKernelNodeCopyAttributes(
         hSrc: hipGraphNode_t,
         hDst: hipGraphNode_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphNodeSetEnabled(
         hGraphExec: hipGraphExec_t,
         hNode: hipGraphNode_t,
         isEnabled: ::libc::c_uint,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphNodeGetEnabled(
         hGraphExec: hipGraphExec_t,
         hNode: hipGraphNode_t,
         isEnabled: *mut ::libc::c_uint,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphAddExternalSemaphoresWaitNode(
         pGraphNode: *mut hipGraphNode_t,
         graph: hipGraph_t,
@@ -11027,8 +9965,6 @@ unsafe extern "C" {
         numDependencies: usize,
         nodeParams: *const hipExternalSemaphoreWaitNodeParams,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphAddExternalSemaphoresSignalNode(
         pGraphNode: *mut hipGraphNode_t,
         graph: hipGraph_t,
@@ -11036,58 +9972,40 @@ unsafe extern "C" {
         numDependencies: usize,
         nodeParams: *const hipExternalSemaphoreSignalNodeParams,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphExternalSemaphoresSignalNodeSetParams(
         hNode: hipGraphNode_t,
         nodeParams: *const hipExternalSemaphoreSignalNodeParams,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphExternalSemaphoresWaitNodeSetParams(
         hNode: hipGraphNode_t,
         nodeParams: *const hipExternalSemaphoreWaitNodeParams,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphExternalSemaphoresSignalNodeGetParams(
         hNode: hipGraphNode_t,
         params_out: *mut hipExternalSemaphoreSignalNodeParams,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphExternalSemaphoresWaitNodeGetParams(
         hNode: hipGraphNode_t,
         params_out: *mut hipExternalSemaphoreWaitNodeParams,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphExecExternalSemaphoresSignalNodeSetParams(
         hGraphExec: hipGraphExec_t,
         hNode: hipGraphNode_t,
         nodeParams: *const hipExternalSemaphoreSignalNodeParams,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphExecExternalSemaphoresWaitNodeSetParams(
         hGraphExec: hipGraphExec_t,
         hNode: hipGraphNode_t,
         nodeParams: *const hipExternalSemaphoreWaitNodeParams,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipDrvGraphMemcpyNodeGetParams(
         hNode: hipGraphNode_t,
         nodeParams: *mut HIP_MEMCPY3D,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipDrvGraphMemcpyNodeSetParams(
         hNode: hipGraphNode_t,
         nodeParams: *const HIP_MEMCPY3D,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipDrvGraphAddMemsetNode(
         phGraphNode: *mut hipGraphNode_t,
         hGraph: hipGraph_t,
@@ -11096,8 +10014,6 @@ unsafe extern "C" {
         memsetParams: *const hipMemsetParams,
         ctx: hipCtx_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipDrvGraphAddMemFreeNode(
         phGraphNode: *mut hipGraphNode_t,
         hGraph: hipGraph_t,
@@ -11105,27 +10021,19 @@ unsafe extern "C" {
         numDependencies: usize,
         dptr: hipDeviceptr_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipDrvGraphExecMemcpyNodeSetParams(
         hGraphExec: hipGraphExec_t,
         hNode: hipGraphNode_t,
         copyParams: *const HIP_MEMCPY3D,
         ctx: hipCtx_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipDrvGraphExecMemsetNodeSetParams(
         hGraphExec: hipGraphExec_t,
         hNode: hipGraphNode_t,
         memsetParams: *const hipMemsetParams,
         ctx: hipCtx_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemAddressFree(devPtr: *mut ::libc::c_void, size: usize) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemAddressReserve(
         ptr: *mut *mut ::libc::c_void,
         size: usize,
@@ -11133,51 +10041,37 @@ unsafe extern "C" {
         addr: *mut ::libc::c_void,
         flags: ::libc::c_ulonglong,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemCreate(
         handle: *mut hipMemGenericAllocationHandle_t,
         size: usize,
         prop: *const hipMemAllocationProp,
         flags: ::libc::c_ulonglong,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemExportToShareableHandle(
         shareableHandle: *mut ::libc::c_void,
         handle: hipMemGenericAllocationHandle_t,
         handleType: hipMemAllocationHandleType,
         flags: ::libc::c_ulonglong,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemGetAccess(
         flags: *mut ::libc::c_ulonglong,
         location: *const hipMemLocation,
         ptr: *mut ::libc::c_void,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemGetAllocationGranularity(
         granularity: *mut usize,
         prop: *const hipMemAllocationProp,
         option: hipMemAllocationGranularity_flags,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemGetAllocationPropertiesFromHandle(
         prop: *mut hipMemAllocationProp,
         handle: hipMemGenericAllocationHandle_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemImportFromShareableHandle(
         handle: *mut hipMemGenericAllocationHandle_t,
         osHandle: *mut ::libc::c_void,
         shHandleType: hipMemAllocationHandleType,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemMap(
         ptr: *mut ::libc::c_void,
         size: usize,
@@ -11185,84 +10079,56 @@ unsafe extern "C" {
         handle: hipMemGenericAllocationHandle_t,
         flags: ::libc::c_ulonglong,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemMapArrayAsync(
         mapInfoList: *mut hipArrayMapInfo,
         count: ::libc::c_uint,
         stream: hipStream_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemRelease(handle: hipMemGenericAllocationHandle_t) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemRetainAllocationHandle(
         handle: *mut hipMemGenericAllocationHandle_t,
         addr: *mut ::libc::c_void,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemSetAccess(
         ptr: *mut ::libc::c_void,
         size: usize,
         desc: *const hipMemAccessDesc,
         count: usize,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemUnmap(ptr: *mut ::libc::c_void, size: usize) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphicsMapResources(
         count: ::libc::c_int,
         resources: *mut hipGraphicsResource_t,
         stream: hipStream_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphicsSubResourceGetMappedArray(
         array: *mut hipArray_t,
         resource: hipGraphicsResource_t,
         arrayIndex: ::libc::c_uint,
         mipLevel: ::libc::c_uint,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphicsResourceGetMappedPointer(
         devPtr: *mut *mut ::libc::c_void,
         size: *mut usize,
         resource: hipGraphicsResource_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphicsUnmapResources(
         count: ::libc::c_int,
         resources: *mut hipGraphicsResource_t,
         stream: hipStream_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphicsUnregisterResource(resource: hipGraphicsResource_t) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipCreateSurfaceObject(
         pSurfObject: *mut hipSurfaceObject_t,
         pResDesc: *const hipResourceDesc,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipDestroySurfaceObject(surfaceObject: hipSurfaceObject_t) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemcpy_spt(
         dst: *mut ::libc::c_void,
         src: *const ::libc::c_void,
         sizeBytes: usize,
         kind: hipMemcpyKind,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemcpyToSymbol_spt(
         symbol: *const ::libc::c_void,
         src: *const ::libc::c_void,
@@ -11270,8 +10136,6 @@ unsafe extern "C" {
         offset: usize,
         kind: hipMemcpyKind,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemcpyFromSymbol_spt(
         dst: *mut ::libc::c_void,
         symbol: *const ::libc::c_void,
@@ -11279,8 +10143,6 @@ unsafe extern "C" {
         offset: usize,
         kind: hipMemcpyKind,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemcpy2D_spt(
         dst: *mut ::libc::c_void,
         dpitch: usize,
@@ -11290,8 +10152,6 @@ unsafe extern "C" {
         height: usize,
         kind: hipMemcpyKind,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemcpy2DFromArray_spt(
         dst: *mut ::libc::c_void,
         dpitch: usize,
@@ -11302,26 +10162,18 @@ unsafe extern "C" {
         height: usize,
         kind: hipMemcpyKind,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemcpy3D_spt(p: *const hipMemcpy3DParms) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemset_spt(
         dst: *mut ::libc::c_void,
         value: ::libc::c_int,
         sizeBytes: usize,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemsetAsync_spt(
         dst: *mut ::libc::c_void,
         value: ::libc::c_int,
         sizeBytes: usize,
         stream: hipStream_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemset2D_spt(
         dst: *mut ::libc::c_void,
         pitch: usize,
@@ -11329,8 +10181,6 @@ unsafe extern "C" {
         width: usize,
         height: usize,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemset2DAsync_spt(
         dst: *mut ::libc::c_void,
         pitch: usize,
@@ -11339,23 +10189,17 @@ unsafe extern "C" {
         height: usize,
         stream: hipStream_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemset3DAsync_spt(
         pitchedDevPtr: hipPitchedPtr,
         value: ::libc::c_int,
         extent: hipExtent,
         stream: hipStream_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemset3D_spt(
         pitchedDevPtr: hipPitchedPtr,
         value: ::libc::c_int,
         extent: hipExtent,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemcpyAsync_spt(
         dst: *mut ::libc::c_void,
         src: *const ::libc::c_void,
@@ -11363,11 +10207,7 @@ unsafe extern "C" {
         kind: hipMemcpyKind,
         stream: hipStream_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemcpy3DAsync_spt(p: *const hipMemcpy3DParms, stream: hipStream_t) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemcpy2DAsync_spt(
         dst: *mut ::libc::c_void,
         dpitch: usize,
@@ -11378,8 +10218,6 @@ unsafe extern "C" {
         kind: hipMemcpyKind,
         stream: hipStream_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemcpyFromSymbolAsync_spt(
         dst: *mut ::libc::c_void,
         symbol: *const ::libc::c_void,
@@ -11388,8 +10226,6 @@ unsafe extern "C" {
         kind: hipMemcpyKind,
         stream: hipStream_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemcpyToSymbolAsync_spt(
         symbol: *const ::libc::c_void,
         src: *const ::libc::c_void,
@@ -11398,8 +10234,6 @@ unsafe extern "C" {
         kind: hipMemcpyKind,
         stream: hipStream_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemcpyFromArray_spt(
         dst: *mut ::libc::c_void,
         src: hipArray_const_t,
@@ -11408,8 +10242,6 @@ unsafe extern "C" {
         count: usize,
         kind: hipMemcpyKind,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemcpy2DToArray_spt(
         dst: hipArray_t,
         wOffset: usize,
@@ -11420,8 +10252,6 @@ unsafe extern "C" {
         height: usize,
         kind: hipMemcpyKind,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemcpy2DFromArrayAsync_spt(
         dst: *mut ::libc::c_void,
         dpitch: usize,
@@ -11433,8 +10263,6 @@ unsafe extern "C" {
         kind: hipMemcpyKind,
         stream: hipStream_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipMemcpy2DToArrayAsync_spt(
         dst: hipArray_t,
         wOffset: usize,
@@ -11446,41 +10274,25 @@ unsafe extern "C" {
         kind: hipMemcpyKind,
         stream: hipStream_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipStreamQuery_spt(stream: hipStream_t) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipStreamSynchronize_spt(stream: hipStream_t) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipStreamGetPriority_spt(
         stream: hipStream_t,
         priority: *mut ::libc::c_int,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipStreamWaitEvent_spt(
         stream: hipStream_t,
         event: hipEvent_t,
         flags: ::libc::c_uint,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipStreamGetFlags_spt(stream: hipStream_t, flags: *mut ::libc::c_uint) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipStreamAddCallback_spt(
         stream: hipStream_t,
         callback: hipStreamCallback_t,
         userData: *mut ::libc::c_void,
         flags: ::libc::c_uint,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipEventRecord_spt(event: hipEvent_t, stream: hipStream_t) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipLaunchCooperativeKernel_spt(
         f: *const ::libc::c_void,
         gridDim: dim3,
@@ -11489,8 +10301,6 @@ unsafe extern "C" {
         sharedMemBytes: u32,
         hStream: hipStream_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipLaunchKernel_spt(
         function_address: *const ::libc::c_void,
         numBlocks: dim3,
@@ -11499,31 +10309,19 @@ unsafe extern "C" {
         sharedMemBytes: usize,
         stream: hipStream_t,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGraphLaunch_spt(graphExec: hipGraphExec_t, stream: hipStream_t) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipStreamBeginCapture_spt(stream: hipStream_t, mode: hipStreamCaptureMode)
     -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipStreamEndCapture_spt(stream: hipStream_t, pGraph: *mut hipGraph_t) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipStreamIsCapturing_spt(
         stream: hipStream_t,
         pCaptureStatus: *mut hipStreamCaptureStatus,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipStreamGetCaptureInfo_spt(
         stream: hipStream_t,
         pCaptureStatus: *mut hipStreamCaptureStatus,
         pId: *mut ::libc::c_ulonglong,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipStreamGetCaptureInfo_v2_spt(
         stream: hipStream_t,
         captureStatus_out: *mut hipStreamCaptureStatus,
@@ -11532,15 +10330,11 @@ unsafe extern "C" {
         dependencies_out: *mut *const hipGraphNode_t,
         numDependencies_out: *mut usize,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipLaunchHostFunc_spt(
         stream: hipStream_t,
         fn_: hipHostFn_t,
         userData: *mut ::libc::c_void,
     ) -> hipError_t;
-}
-unsafe extern "C" {
     pub fn hipGetDriverEntryPoint_spt(
         symbol: *const ::libc::c_char,
         funcPtr: *mut *mut ::libc::c_void,

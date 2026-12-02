@@ -32,7 +32,7 @@ impl HashEntry {
     pub fn merge(&mut self, other: HashEntry) {
         self.name = other.name;
         self.min = self.min.min(other.min);
-        self.max = self.min.min(other.max);
+        self.max = self.max.max(other.max);
         self.station_count += other.station_count;
         self.total += other.total;
     }
@@ -246,8 +246,8 @@ pub const STATES: &'static [TransitionTable<u8, BrcTransition>] = &[
 
     // Possibly the negative after the second digit - State 5
     TransitionTable::new(&[
-        (b'-', BrcTransition::new(6, 0, 0, 0, 0)),
-        (b';', BrcTransition::new(7, 0, 1, 0, 0))
+        (b'-', BrcTransition::new(6, 0, 1, 0, 0)),
+        (b';', BrcTransition::new(7, 0, 0, 0, 0))
     ], BrcTransition::default()),
 
     // The semi after the negative after the second digit >:( - State 6

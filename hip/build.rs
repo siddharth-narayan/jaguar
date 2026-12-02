@@ -20,6 +20,7 @@ fn main() {
         .clang_arg("-D__HIP_PLATFORM_AMD__") // needed for rocm>6)
         .rustified_non_exhaustive_enum("hip.*")
         .generate_block(false)
+        .merge_extern_blocks(true)
         .size_t_is_usize(true)
         .ctypes_prefix("::libc")
         .derive_default(true)

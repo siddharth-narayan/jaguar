@@ -1,4 +1,4 @@
-use std::{alloc::{AllocError, Allocator}, ffi::{CStr, CString, c_void}, ptr::{NonNull, null, null_mut}};
+use std::{ffi::{CStr, CString, c_void}, ptr::null_mut};
 
 #[allow(non_camel_case_types)]  
 #[allow(non_upper_case_globals)]
@@ -7,16 +7,21 @@ pub mod bindings;
 
 pub mod mem;
 
-use bindings::{hipError_t, hipFunction_t, hipGetErrorName, hipModuleGetFunctionCount, hipGetErrorString, hipInit, hipModule_t, hipModuleGetFunction, hipModuleLaunchKernel, hipModuleLoad, hipModuleOccupancyMaxPotentialBlockSize, hipModuleUnload, hipStream_t};
-pub use bindings::{hipError_t as ErrorCode};
+use bindings::{hipError_t, hipFunction_t, hipGetErrorName, hipModuleGetFunctionCount, hipGetErrorString, hipInit, hipModule_t, hipModuleGetFunction, hipModuleLaunchKernel, hipModuleOccupancyMaxPotentialBlockSize, hipModuleUnload, hipStream_t};
+pub use bindings::{hipError_t as Error};
 
 use crate::bindings::{hipDeviceSynchronize, hipModuleLoadData};
 
-#[derive(Clone, Debug)]
-pub struct HIPError {
-    code: ErrorCode,
-    name: String,
-    expl: String
+impl Error {
+    pub fn name(self) -> String {
+        let name = unsafe { hipGetErrorName(self) };
+        unsafe { CStr::from_ptr(name) }.to_str().unwrap().to_string()
+    }
+
+    pub fn description(self) -> String {
+        let description = unsafe { hipGetErrorString(self) };
+        unsafe { CStr::from_ptr(description) }.to_str().unwrap().to_string()
+    }
 }
 
 #[derive(Clone, Copy, Debug)]
@@ -30,7 +35,7 @@ pub struct Stream(hipStream_t);
 
 pub struct Module (hipModule_t);
 impl Module {
-    pub fn function_count(&self) -> Result<u32, ErrorCode> {
+    pub fn function_count(&self) -> Result<u32, Error> {
         let mut count = 0;
         let result = unsafe { hipModuleGetFunctionCount(&mut count, self.0) };
         if result == hipError_t::hipSuccess {
@@ -40,10 +45,10 @@ impl Module {
         }
     }
 
-    pub fn get_function(&self, name: &str) -> Result<Function, ErrorCode> {
+    pub fn get_function(&self, name: &str) -> Result<Function, Error> {
         let mut function = null_mut();
         
-        let result = unsafe { hipModuleGetFunction(&mut function, self.0,  CString::new(name).map_err(|_| ErrorCode::hipErrorInvalidValue)?.as_ptr()) };
+        let result = unsafe { hipModuleGetFunction(&mut function, self.0,  CString::new(name).map_err(|_| Error::hipErrorInvalidValue)?.as_ptr()) };
         if result == hipError_t::hipSuccess {
             Ok(Function(function))
         } else {
@@ -51,7 +56,7 @@ impl Module {
         }
     }
 
-    fn unload(module: hipModule_t) -> Result<(), ErrorCode> {
+    fn unload(module: hipModule_t) -> Result<(), Error> {
         let result = unsafe { hipModuleUnload(module) };
         if result == hipError_t::hipSuccess {
             Ok(())
@@ -69,7 +74,7 @@ impl Drop for Module {
 
 pub struct Function(hipFunction_t);
 impl Function {
-    pub fn launch(&self, dim: Dim, block_dim: Dim, shared_bytes: u32, kernel_params: *mut *mut ::libc::c_void, extra: *mut *mut ::libc::c_void) -> Result<(), ErrorCode> {
+    pub fn launch(&self, dim: Dim, block_dim: Dim, shared_bytes: u32, kernel_params: *mut *mut ::libc::c_void, extra: *mut *mut ::libc::c_void) -> Result<(), Error> {
         let result = unsafe { 
             hipModuleLaunchKernel(
                 self.0,
@@ -86,14 +91,14 @@ impl Function {
             )
         };
 
-        if result == ErrorCode::hipSuccess {
+        if result == Error::hipSuccess {
             Ok(())
         } else {
             Err(result)
         }
     }
 
-    pub fn hip_module_occupancy_max_potential_blocksize(&self, shared_mem: usize) -> Result<(i32, i32), ErrorCode> {
+    pub fn hip_module_occupancy_max_potential_blocksize(&self, shared_mem: usize) -> Result<(i32, i32), Error> {
         let mut grid_size = 0;
         let mut block_size = 0;
 
@@ -106,7 +111,7 @@ impl Function {
     }
 }
 
-pub fn hip_init(flags: u32) -> Result<(), ErrorCode> {
+pub fn hip_init(flags: u32) -> Result<(), Error> {
     let result = unsafe { hipInit(flags) };
     if result == hipError_t::hipSuccess {
         Ok(())
@@ -115,18 +120,7 @@ pub fn hip_init(flags: u32) -> Result<(), ErrorCode> {
     }
 }
 
-pub fn hip_describe_err(code: ErrorCode) -> HIPError {
-    let name = unsafe { hipGetErrorName(code) };
-    let string = unsafe { hipGetErrorString(code) };
-
-    HIPError {
-        code: code,
-        name: unsafe { CStr::from_ptr(name) }.to_str().unwrap().to_string(),
-        expl: unsafe { CStr::from_ptr(string) }.to_str().unwrap().to_string()
-    }
-}
-
-pub fn hip_load_module(kernel: &[u8]) -> Result<Module, ErrorCode> {
+pub fn hip_load_module(kernel: &[u8]) -> Result<Module, Error> {
     let mut module = null_mut();
     let error = unsafe { hipModuleLoadData(&mut module, kernel.as_ptr() as *const c_void) };
     if error != hipError_t::hipSuccess {
@@ -136,7 +130,7 @@ pub fn hip_load_module(kernel: &[u8]) -> Result<Module, ErrorCode> {
     return Ok(Module(module));
 }
 
-pub fn hip_device_sync() -> Result<(), ErrorCode> {
+pub fn hip_device_sync() -> Result<(), Error> {
     let error = unsafe { hipDeviceSynchronize() };
     if error != hipError_t::hipSuccess {
         return Err(error)
