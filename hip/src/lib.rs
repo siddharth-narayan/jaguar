@@ -31,6 +31,7 @@ pub struct Dim {
     pub z: u32
 }
 
+#[derive(Default, Copy, Clone)]
 pub struct Stream(hipStream_t);
 
 pub struct Module (hipModule_t);
@@ -75,6 +76,10 @@ impl Drop for Module {
 pub struct Function(hipFunction_t);
 impl Function {
     pub fn launch(&self, dim: Dim, block_dim: Dim, shared_bytes: u32, kernel_params: *mut *mut ::libc::c_void, extra: *mut *mut ::libc::c_void) -> Result<(), Error> {
+        self.launch_stream(dim, block_dim, shared_bytes, kernel_params, extra, Stream::default())
+    }
+    
+    pub fn launch_stream(&self, dim: Dim, block_dim: Dim, shared_bytes: u32, kernel_params: *mut *mut ::libc::c_void, extra: *mut *mut ::libc::c_void, stream: Stream) -> Result<(), Error> {
         let result = unsafe { 
             hipModuleLaunchKernel(
                 self.0,
@@ -85,7 +90,7 @@ impl Function {
                 block_dim.y,
                 block_dim.z,
                 shared_bytes,
-                null_mut(),
+                stream.0,
                 kernel_params,
                 extra
             )

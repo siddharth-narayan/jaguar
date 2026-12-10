@@ -2,7 +2,7 @@
 
 use parse::brc::HASH_BUCKET_COUNT_LARGE;
 use std::{alloc::{Global, System}, ffi::c_void, fs::File, io::Read, mem, ptr::null_mut, sync::mpsc, thread::{self, sleep}, time::{Duration, SystemTime}};
-use hip::{Dim, ErrorCode, hip_describe_err, hip_device_sync, hip_init, hip_load_module, mem::HIPAllocator};
+use hip::{Dim, Error, hip_device_sync, hip_init, hip_load_module, mem::HIPAllocator};
 use parse::{brc::{BrcTransition, HashTable, STATES}, table::ParseTable};
 use x86::brc;
 
@@ -12,26 +12,28 @@ pub fn main() {
     let mut text = Vec::new();
     text.push('\n' as u8); // IMPORTANT! Without this, the first processor will continue backwards beyond the buffer
 
-    let mut file = File::open("example-1B.txt").unwrap();
+    let mut file = File::open("example-100K.txt").unwrap();
     file.read_to_end(&mut text).expect("Failed to read file");
     
     println!("Finished reading file");
     let parse_table = Box::new(ParseTable::new(STATES));
 
-    cpu(&text, &parse_table, 16, 128);
+    // cpu(&text, &parse_table, 16, 128);
 
-    // gpu(&text, &parse_table, &mut hash_table, Dim { x: 1, y: 1, z: 1 }, Dim { x: 1, y: 1, z: 1 }, 128).map_err(hip_describe_err).unwrap();
+    if let Err(e) = gpu(&text, &parse_table, Dim { x: 64, y: 1, z: 1 }, Dim { x: 1024, y: 1, z: 1 }) {
+        println!("GPU error: [{}] {}", e.name(), e.description());
+    }
 
     text.leak();
 }
 
-fn gpu(text: &[u8], parse_table: &ParseTable<BrcTransition>, dim: Dim, block_dim: Dim, mut slice_size: usize) -> Result<(), ErrorCode> {
+fn gpu(text: &[u8], parse_table: &ParseTable<BrcTransition>, dim: Dim, block_dim: Dim) -> Result<(), Error> {
     let time = SystemTime::now();
     hip_init(0)?;
     let module = hip_load_module(KERNEL)?;
     let kernel = module.get_function("brc")?;
 
-    let mut hash_table = HashTable::new_in(Global);
+    let mut hash_table: Box<HashTable<HASH_BUCKET_COUNT_LARGE>> = HashTable::new_in(Global);
     // println!("max pot: {:#?}", kernel.hip_module_occupancy_max_potential_blocksize(0)?);
 
     // TEXT
@@ -66,8 +68,6 @@ fn gpu(text: &[u8], parse_table: &ParseTable<BrcTransition>, dim: Dim, block_dim
     let mut parse_ptr = Box::as_ptr(&parse_table_gpu);
     let mut hash_ptr  = Box::as_ptr(&hash_table_gpu);
     let mut dims_ptr  = Box::as_ptr(&dimensions_gpu);
-
-    hip_device_sync()?;
 
     let mut args: [*mut c_void; 5] = [
         &mut text_ptr  as *mut _ as *mut c_void,
