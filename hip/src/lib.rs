@@ -6,13 +6,30 @@ use std::{ffi::{CStr, CString, c_void}, ptr::null_mut};
 pub mod bindings;
 
 pub mod mem;
+pub mod device;
 
 use bindings::{hipError_t, hipFunction_t, hipGetErrorName, hipModuleGetFunctionCount, hipGetErrorString, hipInit, hipModule_t, hipModuleGetFunction, hipModuleLaunchKernel, hipModuleOccupancyMaxPotentialBlockSize, hipModuleUnload, hipStream_t};
 pub use bindings::{hipError_t as Error};
 
-use crate::bindings::{hipDeviceSynchronize, hipModuleLoadData};
+use crate::bindings::{hipDeviceAttribute_t::{self, hipDeviceAttributeMaxSharedMemoryPerBlock}, hipDeviceGetAttribute, hipDeviceSynchronize, hipModuleLoadData};
 
 impl Error {
+    pub(crate) fn into_empty_result(self) -> Result<(), Error> {
+        if self != Error::hipSuccess {
+            return Err(self)
+        }
+
+        return Ok(())
+    }
+
+    pub(crate) fn into_result<T>(self, happy: T) -> Result<T, Error> {
+        if self != Error::hipSuccess {
+            return Err(self)
+        }
+
+        return Ok(happy)
+    }
+
     pub fn name(self) -> String {
         let name = unsafe { hipGetErrorName(self) };
         unsafe { CStr::from_ptr(name) }.to_str().unwrap().to_string()

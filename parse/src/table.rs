@@ -30,7 +30,7 @@ impl<I: PartialEq, T> TransitionTable<I, T> {
 pub const FINISH: u8 = 0;
 pub const FAIL: u8 = 1;
 pub const UNCALL: u8 = 2; // A state that only uncalls
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct ParseTable<Action> {
     table: [Action; 65536]
 }

@@ -6,8 +6,8 @@ use alloc::{boxed::Box, format, vec::Vec};
 use alloc::fmt::Debug;
 use crate::table::{FAIL, ParseTable, TransitionTable, UNCALL, ZeroedDefault};
 
-pub const HASH_BUCKET_COUNT_SMALL: usize = 2usize.pow(19);
-pub const HASH_BUCKET_COUNT_LARGE: usize = 2usize.pow(14);
+pub const HASH_BUCKET_COUNT_LARGE: usize = 2usize.pow(19);
+pub const HASH_BUCKET_COUNT_SMALL: usize = 65536 / size_of::<HashEntry>();
 
 #[repr(C)]
 #[derive(Clone, Copy)]
@@ -16,7 +16,7 @@ pub struct HashEntry {
     name: u64,
     min: i16,
     max: i16,
-    total: i64,
+    total: i32,
     station_count: u32
 }
 
@@ -25,7 +25,7 @@ impl HashEntry {
     pub fn update(&mut self, measurement: i16) {
         self.min = self.min.min(measurement);
         self.max = self.max.max(measurement);
-        self.total += measurement as i64;
+        self.total += measurement as i32;
         self.station_count += 1;
     }
 
@@ -44,7 +44,7 @@ impl Debug for HashEntry {
         // let str =  str::from_utf8(&bytes).unwrap();
 
         f.debug_struct("HashEntry")
-            .field("name", &format!("{} ({})", self.name, str::from_utf8(&bytes).unwrap_or("Weird didnt work bruh")))
+            .field("name", &format_args!("{:?} ({})", bytes, str::from_utf8(&bytes).unwrap_or("Weird didnt work bruh")))
             .field("min", &self.min)
             .field("max", &self.max)
             .field("total", &self.total)
@@ -62,6 +62,7 @@ impl<const T: usize> HashTable<T> {
         // Safe because zeroed HashTable is valid
         let mut table = unsafe { Box::<HashTable<T>, A>::new_zeroed_in(allocator).assume_init() };
         for entry in &mut table.inner {
+            entry.name = 0;
             entry.min = 999i16.into();
             entry.max = (-999i16).into();
         }
@@ -72,11 +73,17 @@ impl<const T: usize> HashTable<T> {
     #[inline(always)]
     pub fn update(&mut self, name: u64, measurement: i16) {
         let mut key = name as usize % T;
-
+        let mut inc_count = 0;
         while let entry = unsafe { self.inner.get_unchecked(key) } 
             && (entry.name != 0 && entry.name != name) {
             key += 1;
             key = key % T;
+            inc_count += 1;
+
+            if inc_count > T / 10 {
+                return;
+                // panic!("No slots left in HashTable");
+            }
         }
 
         let entry = unsafe { self.inner.get_unchecked_mut(key as usize) };

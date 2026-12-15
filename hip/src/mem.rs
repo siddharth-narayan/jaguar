@@ -9,9 +9,48 @@ use crate::bindings::{hipFree, hipMalloc, hipMallocManaged, hipMemAdvise_v2, hip
 
 
 pub mod ptr {
-    use crate::Error;
-    use crate::bindings::{hipMemcpy, hipMemcpyKind};
-    
+    use std::mem::MaybeUninit;
+use std::os::raw::c_void;
+use std::ptr::null_mut;
+
+pub use crate::bindings::hipMemoryType as MemoryType;
+
+use crate::{Error, bindings};
+    use crate::device::Device;
+    use crate::bindings::{hipMemcpy, hipMemcpyKind, hipMemoryType, hipPointerAttribute_t, hipPointerGetAttributes};
+
+    enum Location {
+        Host,
+        Managed,
+        Device(Device)
+    }
+
+    pub struct Attributes(hipPointerAttribute_t);
+
+    pub fn attibutes<T>(ptr: *const T) -> Result<Attributes, Error> {
+        let mut attributes = MaybeUninit::uninit();
+        unsafe {
+            let result = hipPointerGetAttributes(attributes.as_mut_ptr(), ptr as *const c_void);
+            result.into_result(Attributes(attributes.assume_init()))
+        }       
+    }
+
+    pub fn managed<T>(ptr: *const T) -> bool {
+        if let Ok(attributes) = attibutes(ptr) {
+            attributes.0.isManaged != 0
+        } else {
+            false
+        }
+    }
+
+    pub fn memory_type<T>(ptr: *const T) -> Result<MemoryType, Error> {
+        Ok(attibutes(ptr)?.0.type_)
+    }
+
+    pub fn copy<T>(src: &T, dst: &mut T, kind: hipMemcpyKind) -> Result<(), Error> {
+        unsafe { copy_nonoverlapping(src as *const _, dst as *mut _, 1, kind)}
+    }
+
     pub unsafe fn copy_nonoverlapping<T>(src: *const T, dst: *mut T, count: usize, kind: hipMemcpyKind) -> Result<(), Error> {
         let err = unsafe { hipMemcpy(dst as _, src as _, count * size_of::<T>(), kind) };
         if err != Error::hipSuccess {
@@ -55,10 +94,10 @@ unsafe impl Allocator for HIPAllocator {
 }
 
 #[derive(Clone, Copy, Default)]
-pub struct HIPManagedAllocator();
+pub struct HIPManagedAllocator;
 impl HIPManagedAllocator {
     pub fn new() -> HIPManagedAllocator {
-        HIPManagedAllocator()
+        HIPManagedAllocator
     }
 }
 

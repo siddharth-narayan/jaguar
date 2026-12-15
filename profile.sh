@@ -12,7 +12,6 @@ llvm-objdump -Cdl --disassemble-all ../target/release/jaguar > jaguar-disassembl
 
 # Either
 # rocprofv3 --att --att-buffer-size 0x80000000 -d trace -- ../target/release/jaguar > out
+# rocprof-compute-viewer
 # Or
 ../target/release/jaguar > out
-
-# rocprof-compute-viewer
