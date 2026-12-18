@@ -6,12 +6,13 @@ pub mod bindings;
 mod reexport;
 pub use reexport::*;
 
-use crate::{bindings::{hipDeviceSynchronize, hipInit}, err::Error};
+use crate::{bindings::{hipDeviceSynchronize, hipInit}};
 
 pub mod err;
 pub mod mem;
 pub mod stream;
 pub mod device;
+pub mod launch;
 
 #[derive(Clone, Copy, Debug)]
 pub struct Dim {

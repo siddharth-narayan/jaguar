@@ -2,7 +2,7 @@
 
 use parse::brc::{HASH_BUCKET_COUNT_LARGE, HASH_BUCKET_COUNT_SMALL};
 use std::{alloc::{Global, System}, ffi::c_void, fs::File, io::Read, mem, ptr::null_mut, sync::{Arc, Mutex, mpsc}, thread::{self, sleep}, time::{Duration, SystemTime}};
-use hip::{Dim, Error, device::Device, hip_device_sync, hip_init, hip_load_module, mem::{HIPAllocator, HIPManagedAllocator}};
+use hip::{Dim, Error, device::Device, hip_device_sync, hip_init, launch::Module, mem::{HIPAllocator, HIPManagedAllocator}};
 use parse::{brc::{BrcTransition, HashTable, STATES}, table::ParseTable};
 use x86::brc;
 
@@ -32,7 +32,7 @@ pub fn main() {
 fn gpu(text: &[u8], parse_table: &ParseTable<BrcTransition>, dim: Dim, block_dim: Dim) -> Result<(), Error> {
     let time = SystemTime::now();
     hip_init(0)?;
-    let module = hip_load_module(KERNEL)?;
+    let module = Module::load(KERNEL)?;
     let kernel = module.get_function("brc")?;
 
     // TEXT
