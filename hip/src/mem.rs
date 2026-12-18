@@ -1,7 +1,7 @@
 use std::alloc::{AllocError, Allocator};
 use std::ops::Deref;
 use std::ptr::{NonNull, null_mut};
-use crate::{Error, Stream};
+use crate::{Error, stream::Stream};
 
 use crate::bindings::hipError_t;
 use crate::bindings::{hipFree, hipMalloc, hipMallocManaged, hipMemAdvise_v2, hipMemAttachHost, hipMemPrefetchAsync_v2};
@@ -166,7 +166,7 @@ pub trait HIPMemPrefetchSize {
 
 impl<T: ?Sized, U: Deref<Target = T>>  HIPMemPrefetch<T> for U {
     fn prefetch(&self, location: HIPMemoryLocation) -> Result<(), Error> {
-        self.prefetch_ext(location, Stream(null_mut())).map(|_| {})
+        self.prefetch_ext(location, Stream::default()).map(|_| {})
     }
 
     fn prefetch_ext(&self, location: HIPMemoryLocation, stream: Stream) -> Result<Stream, Error> {
@@ -198,7 +198,7 @@ impl<T: ?Sized, U: Deref<Target = T>>  HIPMemPrefetch<T> for U {
 
 impl<T: Sized> HIPMemPrefetchRaw for *const T {
     fn prefetch(&self, location: HIPMemoryLocation) -> Result<(), Error> {
-        self.prefetch_ext(location, Stream(null_mut())).map(|_| {})
+        self.prefetch_ext(location, Stream::default()).map(|_| {})
     }
 
     fn prefetch_ext(&self, location: HIPMemoryLocation, stream: Stream) -> Result<Stream, Error> {
@@ -214,7 +214,7 @@ impl<T: Sized> HIPMemPrefetchRaw for *const T {
 
 impl<T: Sized> HIPMemPrefetchRaw for *mut T {
     fn prefetch(&self, location: HIPMemoryLocation) -> Result<(), Error> {
-        self.prefetch_ext(location, Stream(null_mut())).map(|_| {})
+        self.prefetch_ext(location, Stream::default()).map(|_| {})
     }
 
     fn prefetch_ext(&self, location: HIPMemoryLocation, stream: Stream) -> Result<Stream, Error> {
@@ -246,7 +246,7 @@ impl<T: ?Sized> HIPMemPrefetchSize for *const T {
 
 impl<T: ?Sized> HIPMemPrefetchSize for *mut T {
     fn prefetch_size(&self, location: HIPMemoryLocation, size: usize) -> Result<(), Error> {
-        self.prefetch_size_ext(location, size, Stream(null_mut())).map(|_| {})
+        self.prefetch_size_ext(location, size, Stream::default()).map(|_| {})
     }
 
     fn prefetch_size_ext(&self, location: HIPMemoryLocation, size: usize, stream: Stream) -> Result<Stream, Error> {
