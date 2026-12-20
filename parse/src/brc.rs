@@ -9,6 +9,24 @@ use crate::table::{FAIL, ParseTable, TransitionTable, UNCALL, ZeroedDefault};
 pub const HASH_BUCKET_COUNT_LARGE: usize = 2usize.pow(19);
 pub const HASH_BUCKET_COUNT_SMALL: usize = 65536 / size_of::<HashEntry>();
 
+struct NameTable<'a>(pub Vec<&'a [u8]>);
+
+enum Node {
+    Name(usize),
+    Tree(TwoCharTree)
+}
+
+struct TwoCharTree {
+    tree: [Option<Box<Node>>; u16::MAX as usize]
+}
+
+impl TwoCharTree {
+    pub fn next(&self, first_char: u8, second_char: u8) -> Option<&Box<Node>> {
+        let index = ((first_char as usize) << u8::BITS) + second_char as usize;
+        self.tree.get(index).unwrap().as_ref()
+    }
+}
+
 #[repr(C)]
 #[derive(Clone, Copy)]
 pub struct HashEntry {
